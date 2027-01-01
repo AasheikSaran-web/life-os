@@ -20,7 +20,13 @@ const locked = () => Object.values(S.learn.rev).filter(r => r[0] >= GAPS.length)
 const dueReviews = () => Object.entries(S.learn.rev).filter(([, [s, d]]) => s < GAPS.length && addDays(d, GAPS[s]) <= today()).sort((a, b) => a[1][1].localeCompare(b[1][1])).map(([i]) => +i);
 function learnStreak() { const days = new Set(Object.values(S.learn.done)); let d = today(), n = 0; if (!days.has(d)) d = addDays(d, -1); while (days.has(d)) { n++; d = addDays(d, -1); } return n; }
 const learnPace = () => { const n = learnCount(), day = learnDay(), t = learnedToday(); return n >= day ? (n === day ? 'On track' : `${n - day} ahead`) : n === day - 1 && !t ? 'On track' : `${day - n} behind`; };
-const lookUp = t => `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(t)}`;
+// Two ways to learn each concept: one page to read, and a video search worded for its field.
+const FIELD = ['research', 'digital design', 'VLSI', 'computer architecture', 'computer memory', 'machine learning', 'AI accelerator hardware', 'compiler', 'hardware security', 'PhD'];
+const readUrl = i => { const l = LEARN_LINKS[i]; if (/^https?:/.test(l)) return l; const [t, f] = l.split('#'); return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) + (f ? '#' + encodeURIComponent(f.replace(/ /g, '_')) : ''); };
+const readLabel = i => { const u = readUrl(i); return u.includes('wikipedia.org') ? 'Read on Wikipedia' : /arxiv\.org|doi\.org/.test(u) ? 'Read the paper' : 'Read the guide'; };
+const watchUrl = i => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${LEARN[i].t} ${FIELD[partOf(i)]} explained`)}`;
+const away = (u, text, label) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"${label ? ` aria-label="${esc(label)}"` : ''}>${text}</a>`;
+const learnLinks = i => `<span class="links2">${away(readUrl(i), readLabel(i))}${away(watchUrl(i), 'Watch videos')}</span>`;
 
 // Knowledge over time: the plan is a straight line, and your own line climbs as you learn.
 function learnCurve() {
@@ -37,9 +43,9 @@ function learnCurve() {
 }
 
 const learnBox = i => { const c = LEARN[i];
-  return `<div class="concept"><p class="where">${LEARN_PARTS[partOf(i)].name}: ${esc(LEARN_WEEKS[Math.floor(i / 7)])}</p><h3>${esc(c.t)}</h3><p>${esc(c.g[0].toUpperCase() + c.g.slice(1))}.</p>
+  return `<div class="concept"><p class="where">${LEARN_PARTS[partOf(i)].name}: ${esc(LEARN_WEEKS[Math.floor(i / 7)])}</p><h3>${esc(c.t)}</h3><p>${esc(c.g[0].toUpperCase() + c.g.slice(1))}.</p>${learnLinks(i)}
   <textarea id="ln-${i}" data-input="learnNote" data-arg="${i}" rows="3" maxlength="2000" placeholder="Explain it in your own words" aria-label="Your explanation of ${esc(c.t)}">${esc(S.learn.notes[i])}</textarea>
-  <div class="buttons"><button type="button" id="learned" data-act="learn" data-arg="${i}">I learned it</button><a class="look" href="${esc(lookUp(c.t))}" target="_blank" rel="noopener noreferrer">Look it up</a></div></div>`; };
+  <div class="buttons"><button type="button" id="learned" data-act="learn" data-arg="${i}">I learned it</button></div></div>`; };
 function learnToday() {
   const i = learnNext(), t = learnedToday();
   if (i < 0) return `<section><h2>All ${LEARN.length} concepts learned</h2><p>Keep the reviews going until everything is locked in.</p></section>`;
@@ -50,11 +56,11 @@ function learnReview() {
   const due = dueReviews(), i = due[0];
   if (i == null) return `<section><h2>Reviews <em>none due</em></h2>${empty(learnCount() ? 'Concepts you learned come back here tomorrow or later.' : 'Learn your first concept and it comes back here tomorrow.')}</section>`;
   const c = LEARN[i], open = ui.peek === i, note = S.learn.notes[i];
-  return `<section><h2>Reviews <em>${due.length} due</em></h2><div class="concept review"><h3>${esc(c.t)}</h3>${open ? `<p>${esc(c.g[0].toUpperCase() + c.g.slice(1))}.</p>${note ? `<blockquote>${esc(note)}</blockquote>` : ''}
+  return `<section><h2>Reviews <em>${due.length} due</em></h2><div class="concept review"><h3>${esc(c.t)}</h3>${open ? `<p>${esc(c.g[0].toUpperCase() + c.g.slice(1))}.</p>${note ? `<blockquote>${esc(note)}</blockquote>` : ''}${learnLinks(i)}
   <div class="buttons"><button type="button" id="rev-yes" data-act="review" data-arg="${i} 1">I remembered</button><button type="button" id="rev-no" class="quiet" data-act="review" data-arg="${i} 0">I forgot</button></div>` : `<p>Say it out loud first, then check.</p><button type="button" id="rev-show" data-act="peek" data-arg="${i}">Show answer</button>`}</div></section>`;
 }
 const learnRow = i => { const c = LEARN[i], on = !!S.learn.done[i], r = S.learn.rev[i];
-  return `<li class="row ${on ? 'done' : ''}">${check('lc-' + i, on, 'learn', i, c.t)}<span class="grow">${esc(c.t)}<small>${esc(c.g)}</small></span><small class="when">${on ? (r && r[0] >= GAPS.length ? 'Locked in' : 'Learned ' + fmt(S.learn.done[i])) : longDate(learnDate(i))}</small></li>`; };
+  return `<li class="row ${on ? 'done' : ''}">${check('lc-' + i, on, 'learn', i, c.t)}<span class="grow">${esc(c.t)}<small>${esc(c.g)}</small></span><span class="links2">${away(readUrl(i), 'Read', `${readLabel(i)}: ${c.t}`)}${away(watchUrl(i), 'Watch', `Watch videos: ${c.t}`)}</span><small class="when">${on ? (r && r[0] >= GAPS.length ? 'Locked in' : 'Learned ' + fmt(S.learn.done[i])) : longDate(learnDate(i))}</small></li>`; };
 
 VIEWS.learn = () => {
   const n = learnCount(), next = learnNext(), part = ui.part ?? partOf(next < 0 ? LEARN.length - 1 : next), P = LEARN_PARTS[part];
@@ -67,4 +73,4 @@ VIEWS.learn = () => {
 };
 // The short version on the Today page.
 const learnCard = () => { const i = learnNext(), due = dueReviews().length, t = learnedToday();
-  return `<section class="c-learn"><h2>Learn <em>${t ? 'done for today' : 'one concept'}</em></h2>${i < 0 ? '' : `<p>${t ? 'Next: ' : ''}<strong>${esc(LEARN[i].t)}</strong><br><small>${esc(LEARN[i].g)}</small></p>`}<p class="note"><a href="#learn">${t ? 'Open Learn' : 'Learn it'}</a>${due ? `, ${due} review${due > 1 ? 's' : ''} due` : ''}</p></section>`; };
+  return `<section class="c-learn"><h2>Learn <em>${t ? 'done for today' : 'one concept'}</em></h2>${i < 0 ? '' : `<p>${t ? 'Next: ' : ''}<strong>${esc(LEARN[i].t)}</strong><br><small>${esc(LEARN[i].g)}</small></p>${learnLinks(i)}`}<p class="note"><a href="#learn">${t ? 'Open Learn' : 'Learn it'}</a>${due ? `, ${due} review${due > 1 ? 's' : ''} due` : ''}</p></section>`; };
