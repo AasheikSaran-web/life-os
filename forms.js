@@ -35,7 +35,12 @@ const FORM = {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (b) return ACT[b.dataset.act](b.dataset.arg);
+  if (b) {
+    const ticking = b.classList.contains('check') && b.getAttribute('aria-checked') === 'false', id = b.id;
+    ACT[b.dataset.act](b.dataset.arg);
+    if (ticking) burst(document.getElementById(id));
+    return;
+  }
   if (ui.menu && !e.target.closest('#nav')) { ui.menu = false; render(); }
 });
 document.addEventListener('submit', e => {
@@ -61,6 +66,7 @@ document.addEventListener('change', e => {
   if (k === 'hday' && isDate(v)) { ui.hday = v; render(false); }
   if (k === 'jday' && isDate(v)) { ui.jday = v; render(false); }
   if (k === 'habitName') { const h = S.habits.find(x => x.id === a); if (h && v.trim()) { h.name = v.trim(); save(); } else render(); }
+  if (k === 'motion') { S.motion = e.target.checked; commit(); }
   if (k === 'tape') { S.tape = e.target.checked; commit(); }
   if (k === 'holdPrice') { const h = S.holdings.find(x => x.id === a), n = numOr(v); if (h && n != null && n >= 0) h.now = n; commit(); }
   if (k === 'paperNote') { if (v.trim()) S.paperNotes[a] = v.trim(); else delete S.paperNotes[a]; save(); }
@@ -81,9 +87,9 @@ addEventListener('scroll', () => { $('#tip').hidden = true; }, { passive: true }
 function tick() {
   if (S.timer && Date.now() >= S.timer.end) {
     const d = iso(new Date(S.timer.end)), m = S.timer.mins;
-    S.focus[d] = (S.focus[d] || 0) + m; S.timer = null; commit(); toast(`${m} minutes of focus done. Take a break.`);
+    S.focus[d] = (S.focus[d] || 0) + m; S.timer = null; commit(); celebrate(`${m} minutes of focus done. Take a break.`);
   }
-  if (view === 'focus' && $('#clock')) $('#clock').textContent = clock();
+  if (view === 'focus' && $('#clock')) { $('#clock').textContent = clock(); if (S.timer) $('#dial').style.setProperty('--v', dialLeft()); }
   if (S.timer) document.title = clock() + ' | Life OS';
   if (today() !== shownDay) { // a new day began while the page was open
     if (ui.hday === shownDay) ui.hday = today();

@@ -9,5 +9,6 @@ To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 - `data.js`: the book and paper lists
 - `core.js`: storage, dates and shared figures
 - `views.js`, `pages.js`: what each page shows
+- `viz.js`: animations and picture-style charts
 - `markets.js`: icons, the skyline and the Markets page
 - `app.js`, `forms.js`: buttons, forms, the timer and startup

@@ -2,7 +2,8 @@
 // Navigation, events and the focus timer.
 let view = 'today', shownDay = today();
 
-function render(keepDrafts = true) {
+function render(keepDrafts = true, entering = false) {
+  const before = entering ? {} : readValues();
   const main = $('#main'), active = document.activeElement, focusId = active && active.id, sel = active && active.selectionStart;
   const same = main.dataset.view === view;
   // Half-typed form fields survive a re-render of the same page.
@@ -19,11 +20,16 @@ function render(keepDrafts = true) {
   if (same && $('#chart')) { const t = document.createElement('template'); t.innerHTML = fresh; for (const id of ['mk-top', 'mk-body']) document.getElementById(id).innerHTML = t.content.getElementById(id).innerHTML; }
   else main.innerHTML = fresh;
   liveFrames();
+  document.body.classList.toggle('still', !S.motion);
+  main.classList.remove('enter'); // entrance effects play when a page opens, not on every change
+  if (entering) { void main.offsetWidth; main.classList.add('enter'); }
+  glide(before, entering);
   main.dataset.view = view;
   document.title = (view === 'today' ? '' : PAGES.find(p => p[0] === view)[1] + ' | ') + 'Life OS';
   drafts.forEach(([form, name, value]) => { const el = main.querySelector(`form[data-form="${form}"] [name="${name}"]`); if (el) el.value = value; });
   if (same) main.querySelectorAll('.scroll').forEach((x, i) => { x.scrollLeft = scrolls[i] || 0; });
   else { const now = $('#month-scroll .now'); if (now) $('#month-scroll').scrollLeft = Math.max(0, now.offsetLeft - 420); }
+  if (!same) main.querySelectorAll('.recent').forEach(x => { x.scrollLeft = x.scrollWidth; }); // newest days first in view
   $('#tip').hidden = true;
   const again = focusId && document.getElementById(focusId);
   if (again) { again.focus({ preventScroll: true }); try { if (sel != null) again.setSelectionRange(sel, sel); } catch (_) { /* not a text field */ } }
@@ -34,7 +40,7 @@ const commit = (keep = true) => { save(); render(keep); };
 function go() {
   const k = location.hash.slice(1);
   view = Object.hasOwn(VIEWS, k) ? k : 'today'; ui.menu = false; ui.editBook = null;
-  render(false); scrollTo(0, 0);
+  render(false, true); scrollTo(0, 0);
 }
 
 function completeTask(t) {
@@ -57,7 +63,7 @@ function completeTask(t) {
 const ACT = {
   undo() { if (undoText) { S = clean(JSON.parse(undoText)); undoText = null; $('#toast').classList.remove('on'); commit(false); } },
   menu() { ui.menu = !ui.menu; render(); },
-  habit(a) { const [d, id] = a.split(' '), t = S.ticks[d] || (S.ticks[d] = {}); if (t[id]) delete t[id]; else t[id] = 1; if (!Object.keys(t).length) delete S.ticks[d]; commit(); },
+  habit(a) { const [d, id] = a.split(' '), t = S.ticks[d] || (S.ticks[d] = {}); if (t[id]) delete t[id]; else t[id] = 1; const on = t[id]; if (!Object.keys(t).length) delete S.ticks[d]; commit(); if (on && d === today() && dayScore(d) === 1) celebrate('Every habit done today!'); },
   delHabit(a) { undoable('Habit deleted.', () => { S.habits = S.habits.filter(h => h.id !== a); }); },
   task(a) { const t = S.tasks.find(x => x.id === a); if (t) { completeTask(t); commit(); } },
   star(a) { const t = S.tasks.find(x => x.id === a); if (t) { t.top = !t.top; commit(); } },
@@ -65,8 +71,16 @@ const ACT = {
   delEvent(a) { undoable('Event deleted.', () => { S.events = S.events.filter(t => t.id !== a); }); },
   delMoney(a) { undoable('Entry deleted.', () => { S.money = S.money.filter(t => t.id !== a); }); },
   delNote(a) { undoable('Note deleted.', () => { S.notes = S.notes.filter(t => t.id !== a); }); },
-  book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); },
+  book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); if (S.books[a]) celebrate('Another book finished!'); },
   paper(a) { if (S.papers[a]) delete S.papers[a]; else S.papers[a] = today(); commit(); },
+  water(a) {
+    const d = today(), was = S.water[d] || 0, ml = Math.min(20000, Math.max(0, was + +a)), h = S.habits.find(x => x.id === 'h1' && /water/i.test(x.name));
+    if (ml) S.water[d] = ml; else delete S.water[d];
+    const reached = was < WATER && ml >= WATER;
+    if (reached && h && !ticked(d, h)) (S.ticks[d] = S.ticks[d] || {})[h.id] = 1;
+    commit(); if (reached) celebrate(`${WATER / 1000} litres done!${h ? ' Your water habit is ticked.' : ''}`);
+  },
+  findBook(a) { const c = document.getElementById('b-' + a); if (c) { c.scrollIntoView({ block: 'center', behavior: motionOn() ? 'smooth' : 'auto' }); c.focus({ preventScroll: true }); } },
   symbol(a) { ui.symbol = a; render(); },
   delWatch(a) { undoable('Removed from your watchlist.', () => { S.watch = watchlist().filter(w => w[0] !== a); if (ui.symbol === a && S.watch.length) ui.symbol = S.watch[0][0]; }); },
   delHold(a) { undoable('Holding deleted.', () => { S.holdings = S.holdings.filter(h => h.id !== a); }); },

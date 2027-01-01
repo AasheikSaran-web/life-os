@@ -8,7 +8,7 @@ const check = (id, on, act, arg, label) => `<button type="button" role="checkbox
 const head = (title, sub = '', right = '') => `<header class="head"><span class="badge">${icon(view)}</span><div class="grow"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right}</header>`;
 const field = (label, html) => `<label class="field"><span>${label}</span>${html}</label>`;
 const empty = t => `<p class="empty">${t}</p>`;
-const bar = (f, label) => `<div class="bar" role="img" aria-label="${esc(label)}"><i style="width:${Math.round(Math.min(1, Math.max(0, f)) * 100)}%"></i></div>`;
+const bar = (f, label) => `<div class="bar" role="img" aria-label="${esc(label)}"><i data-k="bar-${view}" style="--v:${Math.min(1, Math.max(0, f)).toFixed(3)}"></i></div>`;
 const del = (act, arg, label) => `<button type="button" class="x" data-act="${act}" data-arg="${esc(arg)}" aria-label="Delete ${esc(label)}">×</button>`;
 
 // Line chart: one solid measured series and an optional dashed target.
@@ -25,17 +25,17 @@ function lineChart(points, target, unit, label) {
   xt.forEach((d, i) => { g += `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${fmt(d)}</text>`; });
   return `<div class="legend"><span><i class="k1"></i>Actual</span>${target.length ? '<span><i class="k2"></i>Target</span>' : ''}</div>
   <div class="scroll"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}
-  ${target.length ? `<path class="target" d="${path(target)}"/>` : ''}${points.length > 1 ? `<path class="area" d="${path(points)}L${X(points.at(-1)[0]).toFixed(1)} ${H - B}L${X(points[0][0]).toFixed(1)} ${H - B}z"/><path class="line" d="${path(points)}"/>` : ''}
+  ${target.length ? `<path class="target" d="${path(target)}"/>` : ''}${points.length > 1 ? `<path class="area" d="${path(points)}L${X(points.at(-1)[0]).toFixed(1)} ${H - B}L${X(points[0][0]).toFixed(1)} ${H - B}z"/><path class="line" pathLength="1" d="${path(points)}"/>` : ''}
   ${points.map(p => `<circle class="dot" cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5"/><circle class="hit" cx="${X(p[0])}" cy="${Y(p[1])}" r="14" data-tip="${esc(`${fmt(p[0])}: ${p[1]} ${unit}`)}"/>`).join('')}</svg></div>`;
 }
 // Columns for the last days, with an optional goal line.
 function dayBars(vals, goal, label, show) {
-  const W = 720, H = 180, L = 52, B = 26, T = 12, top = Math.max(goal || 0, ...vals.map(v => v[1] || 0), 1) * 1.08, w = (W - L) / vals.length;
+  const small = vals.length <= 7, W = small ? 380 : 720, H = 180, L = goal ? (goal >= 100 ? 52 : 26) : 4, B = 26, T = 12, top = Math.max(goal || 0, ...vals.map(v => v[1] || 0), 1) * 1.08, w = (W - L) / vals.length;
   const Y = v => T + (H - T - B) * (1 - v / top);
-  return `<div class="scroll"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+  return `<div class="scroll recent"><svg class="chart ${small ? 'small' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
   <line class="grid" x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}"/>
   ${vals.map(([d, v], i) => { const h = Math.max(0, H - B - Y(v || 0)), x = L + i * w + w * .2, r = Math.min(4, h), bw = w * .6;
-    return `${h ? `<path class="col" d="M${x} ${H - B}v${-(h - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/>` : ''}<rect class="hit" x="${L + i * w}" y="${T}" width="${w}" height="${H - T - B}" data-tip="${esc(`${fmt(d)}: ${v == null ? 'no entry' : show(v)}`)}"/>${i % 2 ? '' : `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${fmt(d)}</text>`}`; }).join('')}
+    return `${h ? `<path class="col" style="--i:${i}" d="M${x} ${H - B}v${-(h - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/>` : ''}<rect class="hit" x="${L + i * w}" y="${T}" width="${w}" height="${H - T - B}" data-tip="${esc(`${fmt(d)}: ${v == null ? 'no entry' : show(v)}`)}"/>${i % 2 && !small ? '' : `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${fmt(d)}</text>`}`; }).join('')}
   ${goal ? `<line class="target" x1="${L}" x2="${W}" y1="${Y(goal)}" y2="${Y(goal)}"/><text x="${L - 6}" y="${Y(goal) + 4}" text-anchor="end">${goal.toLocaleString('en-IN')}</text>` : ''}</svg></div>`;
 }
 
@@ -64,8 +64,10 @@ VIEWS.today = () => {
   <div class="cols"><div>
   <section class="c-habits"><h2>${icon('habits')}Habits <em>${done} of ${hs.length}</em></h2>${hs.length ? `<ul>${hs.map(x => `<li class="row ${ticked(d, x) ? 'done' : ''}">${check('h-' + x.id, ticked(d, x), 'habit', d + ' ' + x.id, x.name)}<span class="grow">${esc(x.name)}</span>${streak(x) ? `<small>${streak(x)} day${streak(x) > 1 ? 's' : ''}</small>` : ''}</li>`).join('')}</ul>` : empty('No habits yet. Add one on the Habits page.')}</section>
   <section class="c-tasks"><h2>${icon('tasks')}To do <em>${open.length} open</em></h2>${open.length + finished.length ? `<ul>${open.concat(finished).map(taskRow).join('')}</ul>` : empty('Nothing due. Add a task above.')}</section>
+  ${radar()}
   <section class="c-week"><h2>${icon('week')}Schedule</h2>${eventsOn(d).length ? `<ul>${eventsOn(d).map(eventRow).join('')}</ul>` : empty('No events today.')}</section>
   </div><div>
+  ${waterCard()}
   <section class="c-health"><h2>${icon('health')}Body</h2><form class="grid2" data-form="health"><input type="hidden" name="date" value="${d}">
   ${field('Weight (kg)', `<input id="f-w" name="weight" type="number" step="0.1" min="20" max="400" inputmode="decimal" value="${S.weights[d] ?? ''}">`)}
   ${field('Steps', `<input id="f-s" name="steps" type="number" min="0" inputmode="numeric" value="${h.steps ?? ''}">`)}
@@ -86,7 +88,8 @@ VIEWS.habits = () => {
   `<section><div class="scroll" id="month-scroll"><table class="month"><thead><tr><th scope="col">Habit</th><th scope="col">Streak</th>${days.map(d => `<th scope="col" class="${d === t ? 'now' : ''}"><small>${fmt(d, { weekday: 'narrow' })}</small>${+d.slice(8)}</th>`).join('')}</tr></thead><tbody>
   ${S.habits.map(h => `<tr><th scope="row"><input class="plain" id="hn-${h.id}" data-change="habitName" data-arg="${h.id}" value="${esc(h.name)}" maxlength="80" aria-label="Habit name">${del('delHabit', h.id, h.name)}</th><td>${streak(h)}</td>${days.map(d => `<td>${d > t || d < h.from ? '<span class="off"></span>' : check(`m-${d}-${h.id}`, ticked(d, h), 'habit', d + ' ' + h.id, `${h.name}, ${fmt(d)}`)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <form class="inline" data-form="habit"><input name="name" id="new-habit" required maxlength="80" placeholder="New habit" aria-label="New habit"><button>Add habit</button></form></section>
-  <section><h2>The plan, day by day</h2><div class="scroll"><div class="heat" role="img" aria-label="Share of habits done each day from 28 December 2026">${BOOKS.map((_, w) => `<div>${[...Array(7)].map((_, i) => { const d = addDays(weekStart(w + 1), i), s = d <= t ? dayScore(d) : 0;
+  ${habitBars()}
+  <section><h2>The plan, day by day</h2><div class="scroll"><div class="heat" role="img" aria-label="Share of habits done each day from 28 December 2026">${BOOKS.map((_, w) => `<div style="--i:${w}">${[...Array(7)].map((_, i) => { const d = addDays(weekStart(w + 1), i), s = d <= t ? dayScore(d) : 0;
     return `<i class="l${d > t ? 'x' : Math.ceil(s * 4)}" data-tip="${fmt(d)}${d <= t ? `: ${Math.round(s * 100)}%` : ''}"></i>`; }).join('')}</div>`).join('')}</div></div><p class="note">Each column is a week, Monday at the top. Darker means more habits done.</p></section>`;
 };
 
