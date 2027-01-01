@@ -90,7 +90,7 @@ const ACT = {
     const L = S.learn;
     if (L.done[a]) { undoable('Marked as not learned.', () => { delete S.learn.done[a]; delete S.learn.rev[a]; }); return; }
     const was = learnCount(); L.done[a] = today(); L.rev[a] = [0, today()]; ui.more = false; ui.part = null; commit();
-    const n = was + 1, p = LEARN_PARTS[partOf(+a)], whole = LEARN.slice(p.from, p.to).every((_, i) => S.learn.done[p.from + i]);
+    const n = was + 1, p = LEARN_PARTS[partOf(+a)], whole = LEARN_SEQ.slice(p.from, p.to).every(i => S.learn.done[i]);
     if (whole) celebrate(`${p.name} finished!`); else if (n % 50 === 0) celebrate(`${n} concepts learned!`); else toast(`${n} learned. It comes back for review tomorrow.`);
   },
   learnMore() { ui.more = true; render(); },

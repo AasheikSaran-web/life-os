@@ -1,5 +1,5 @@
 'use strict';
-// Where to learn each concept, in the order of LEARN_TEXT: a Wikipedia article title, or a full link to a paper, guide or tool.
+// Where to learn each concept, in the same line order as LEARN_TEXT: a Wikipedia article title, or a full link to a paper, guide or tool.
 // Every article was checked to exist on 2 January 2027.
 const LEARN_LINKS = `
 Research question
@@ -730,4 +730,172 @@ Learning by teaching
 Spaced repetition
 Thesis
 Reflective practice
+Data segment
+Pointer (computer programming)
+C syntax
+Struct (C programming language)
+C dynamic memory allocation
+Evaluation strategy
+Scope (computer programming)
+Recursion (computer science)
+Branch and bound
+Space complexity
+Best, worst and average case
+Recurrence relation
+Master theorem (analysis of algorithms)
+Amortized analysis
+Array (data structure)
+https://usaco.guide/silver/two-pointers
+https://usaco.guide/gold/sliding-window
+Prefix sum
+Maximum subarray problem
+Knuth–Morris–Pratt algorithm
+Bit manipulation
+Linked list
+Doubly linked list
+Cycle detection
+Stack (abstract data type)
+Shunting yard algorithm
+Circular buffer
+Double-ended queue
+Binary tree
+Tree traversal
+Binary search tree
+Binary search tree
+AVL tree
+Red–black tree
+Trie
+Binary heap
+Binary heap
+Priority queue
+Hash table
+Hash table
+Open addressing
+Bloom filter
+Binary search
+Insertion sort
+Merge sort
+Quicksort
+Heapsort
+Radix sort
+Comparison sort
+Divide-and-conquer algorithm
+Quickselect
+Greedy algorithm
+Activity selection problem
+Huffman coding
+Continuous knapsack problem
+Backtracking
+Convex optimization
+Memoization
+Optimal substructure
+Overlapping subproblems
+Knapsack problem
+Change-making problem
+Longest increasing subsequence
+Longest common subsequence
+Edit distance
+Matrix chain multiplication
+Subset sum problem
+Optimal binary search tree
+Floyd–Warshall algorithm
+Held–Karp algorithm
+Adjacency list
+A* search algorithm
+Cycle (graph theory)
+Topological sorting
+Component (graph theory)
+Strongly connected component
+Bipartite graph
+Local search (optimization)
+Bellman–Ford algorithm
+Minimum spanning tree
+Kruskal's algorithm
+Prim's algorithm
+Disjoint-set data structure
+Maximum flow problem
+System call
+Process (computing)
+Process control block
+Fork–exec
+Context switch
+Thread (computing)
+Inter-process communication
+Scheduling (computing)
+Round-robin scheduling
+Race condition
+Critical section
+Semaphore (programming)
+Producer–consumer problem
+Deadlock (computer science)
+Banker's algorithm
+Memory paging
+Page replacement algorithm
+Thrashing (computer science)
+File system
+Inode
+I/O scheduling
+OSI model
+Packet switching
+Bandwidth-delay product
+Cyclic redundancy check
+Medium access control
+Ethernet
+Classless Inter-Domain Routing
+IP fragmentation
+Network address translation
+Distance-vector routing protocol
+Link-state routing protocol
+TCP congestion control
+Network socket
+HTTP
+Entity–relationship model
+Relational model
+Foreign key
+Relational algebra
+Tuple relational calculus
+SQL
+Join (SQL)
+Functional dependency
+Database normalization
+Boyce–Codd normal form
+Database index
+B+ tree
+ACID
+Two-phase locking
+Deterministic finite automaton
+Nondeterministic finite automaton
+Powerset construction
+Regular expression
+DFA minimization
+Pumping lemma for regular languages
+Regular language
+Context-free grammar
+Ambiguous grammar
+Pushdown automaton
+Chomsky hierarchy
+Turing machine
+Undecidable problem
+Halting problem
+Propositional logic
+First-order logic
+Mathematical induction
+Function (mathematics)
+Equivalence relation
+Partially ordered set
+Group (mathematics)
+Combination
+Pigeonhole principle
+Inclusion–exclusion principle
+Generating function
+Connectivity (graph theory)
+Matching (graph theory)
+Eulerian path
+Derivative
+Integral
+LU decomposition
+Poisson distribution
+Control unit
+Syntax-directed translation
+Call stack
 `.trim().split('\n');

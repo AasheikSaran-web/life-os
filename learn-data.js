@@ -1,5 +1,6 @@
 'use strict';
-// One concept a day for 104 weeks. '#' starts a part, '=' starts a week, then seven 'Concept: what to understand' lines.
+// 896 concepts. '#' starts a part, '=' starts a topic, then seven 'Concept: what to understand' lines.
+// Progress is saved by line number, so never reorder or remove lines: learn.js sets the study order.
 const LEARN_TEXT = `
 # Research basics
 = How research works
@@ -843,4 +844,197 @@ Teach-back: explain your ten strongest concepts
 Gap list: the concepts you still avoid
 Your thesis idea: one page, three questions
 Two-year review: what changed in how you think
+# DSA and CS fundamentals
+= Programming in C
+C memory layout: where code, globals, heap and stack live
+Pointers: a variable that holds an address
+Arrays and pointers: why a[i] means *(a + i)
+Structs and unions: fields side by side, or sharing one space
+Dynamic allocation: malloc, free and memory leaks
+Parameter passing: copies by value, changes through addresses
+Scope and lifetime: where a name is visible and how long it lives
+= Recursion and complexity
+Recursion: a base case and a smaller copy of the problem
+Branch and bound: skip choices that cannot beat the best so far
+Space complexity: count the memory, including the call stack
+Best, worst and average case: same code, different inputs
+Recurrence relation: write the cost of recursion as an equation
+Master theorem: solve common recurrences at a glance
+Amortised analysis: a rare costly step, spread over many cheap ones
+= Arrays and strings
+Array: constant-time access, costly insertion
+Two pointers: move two indexes instead of nesting loops
+Sliding window: update a range instead of recomputing it
+Prefix sum: answer range sums in constant time
+Maximum subarray: Kadane's one-pass idea
+String matching: how KMP avoids going back
+Bit manipulation: masks, shifts and XOR tricks
+= Linear structures
+Linked list: cheap insertion, no random access
+Doubly linked list: remove a node in constant time
+Cycle detection: a slow and a fast pointer must meet
+Stack: last in, first out
+Expression evaluation: infix to postfix with a stack
+Queue and circular buffer: first in, first out in a fixed array
+Deque: add and remove at both ends
+= Trees
+Binary tree: height, leaves and how they relate
+Tree traversal: inorder, preorder, postorder and level order
+Binary search tree: smaller to the left, larger to the right
+Tree deletion: the three cases when removing a node
+AVL tree: rotate to keep heights close
+Red-black tree: looser balance, fewer rotations
+Trie: share prefixes between words
+= Heaps and hashing
+Binary heap: a tree stored in an array
+Building a heap: why it takes linear time
+Priority queue: always take the most urgent item
+Hash table: jump straight to the right slot
+Separate chaining: a list in each slot
+Open addressing: probe for the next free slot
+Bloom filter: maybe present, or surely absent
+= Searching and sorting
+Binary search: halve the range each step
+Insertion sort: fast on nearly sorted data
+Merge sort: stable, predictable, needs extra space
+Quicksort: why the pivot matters
+Heapsort: sort in place with a heap
+Counting and radix sort: sort without comparing
+Comparison sort bound: why n log n is the limit
+= Design techniques
+Divide and conquer: split, solve, combine
+Quickselect: find the k-th item without sorting all
+Greedy algorithm: when the best local choice is enough
+Activity selection: pick the earliest finish first
+Huffman coding: short codes for common symbols
+Fractional knapsack: take the best value per weight
+Backtracking: try, undo, try again
+= Dynamic programming, part one
+Convex optimisation: one valley, so downhill always works
+Memoisation: remember answers from the top down
+Optimal substructure: best answers built from best parts
+Overlapping subproblems: the same question asked many times
+Knapsack problem: take an item or leave it
+Coin change: fewest coins, and number of ways
+Longest increasing subsequence: from n squared to n log n
+= Dynamic programming, part two
+Longest common subsequence: compare two strings in a table
+Edit distance: insert, delete or replace
+Matrix chain multiplication: the order changes the cost
+Subset sum: can some items reach the target
+Optimal search tree: put popular keys near the root
+Floyd-Warshall algorithm: shortest paths between all pairs
+Held-Karp algorithm: remember which cities are visited
+= Graphs, part one
+Graph representation: matrix or adjacency list
+A-star search: guide the search with an estimate
+Cycles in a graph: find a back edge
+Topological sorting: order tasks by what they need
+Connected components: group what can be reached
+Strongly connected components: reach each other both ways
+Bipartite graph: colour it with two colours
+= Graphs, part two
+Local search: improve one small change at a time
+Bellman-Ford algorithm: handle negative edges
+Minimum spanning tree: connect everything at least cost
+Kruskal's algorithm: add the cheapest safe edge
+Prim's algorithm: grow one tree outwards
+Disjoint sets: union and find, almost constant time
+Maximum flow: the smallest cut sets the limit
+= Processes
+System call: how a program asks the kernel
+Process: a running program and its state
+Process control block: what the system saves
+Fork and exec: copy a process, then replace it
+Context switch: the cost of changing tasks
+Thread: shared memory, separate stacks
+Inter-process communication: pipes, messages and shared memory
+= Scheduling and synchronisation
+CPU scheduling: waiting, turnaround and response time
+Round robin: how the time slice changes things
+Race condition: the result depends on timing
+Critical section: one at a time, with progress for all
+Semaphore: count what is available
+Producer-consumer problem: a shared buffer done safely
+Deadlock: four conditions that must all hold
+= Memory and files
+Banker's algorithm: grant only what stays safe
+Paging and segmentation: fixed pieces or logical pieces
+Page replacement: FIFO, LRU and the optimal choice
+Thrashing: more paging than work
+File system: names, blocks and free space
+Inode: direct and indirect blocks
+Disk scheduling: reorder requests to move less
+= Network layers and links
+Network layering: each layer serves the one above
+Packet and circuit switching: share the link or reserve it
+Bandwidth-delay product: how much data is in flight
+Error detection: parity, checksum and CRC
+Medium access control: take turns on a shared link
+Ethernet: frames, addresses and switches
+CIDR addressing: prefixes and subnets
+= The internet
+IP fragmentation: split a packet to fit the link
+Network address translation: many devices, one address
+Distance vector routing: tell neighbours what you know
+Link state routing: everyone builds the whole map
+TCP congestion control: slow start, then careful growth
+Network socket: bind, listen, accept and connect
+DNS and HTTP: from a name to a page
+= Database design
+ER model: entities, relationships and keys
+Relational model: tables, rows and attributes
+Keys and integrity: primary, foreign and candidate keys
+Relational algebra: select, project and join
+Tuple calculus: say what you want, not how
+SQL query: group, filter and nest
+SQL join: inner, outer and self
+= Inside a database
+Functional dependency: one value decides another
+Normal forms: remove repeated facts step by step
+Boyce-Codd normal form: every determinant is a key
+Database index: find rows without a full scan
+B+ tree: wide nodes mean few disk reads
+ACID transaction: all of it or none of it
+Two-phase locking: a simple way to stay serialisable
+= Finite automata
+Deterministic automaton: one move for each symbol
+Nondeterministic automaton: many moves, same power
+Subset construction: turn an NFA into a DFA
+Regular expression: patterns equal to finite automata
+DFA minimisation: merge states that act the same
+Regular pumping lemma: show a language is not regular
+Regular language: what union, star and complement keep
+= Grammars and limits
+Context-free grammar: rules that build nested structure
+Ambiguous grammar: one string, two trees
+Pushdown automaton: a finite automaton with a stack
+Chomsky hierarchy: four levels of languages
+Turing machine: a simple model of any computer
+Undecidable problem: no program can always answer
+Halting problem: the classic proof by contradiction
+= Logic and sets
+Propositional logic: truth tables and equivalence
+First-order logic: for all, and there exists
+Mathematical induction: first step, then every next step
+Sets and functions: one-to-one, onto and both
+Equivalence relation: split a set into classes
+Partial order and lattice: not everything can be compared
+Groups and monoids: one operation and its rules
+= Counting and graph theory
+Permutations and combinations: when order matters
+Pigeonhole principle: more items than boxes
+Inclusion and exclusion: correct for double counting
+Generating function: store a sequence in a series
+Graph connectivity: how many cuts break it
+Graph matching: pair up without sharing
+Euler and Hamilton paths: every edge, or every vertex
+= Maths and GATE gaps
+Limits and derivatives: continuity, slope, maxima and minima
+Integration: add up tiny pieces
+LU decomposition: solve many systems quickly
+Binomial, Poisson and exponential: when each one fits
+Control unit design: hardwired or microprogrammed
+Syntax-directed translation: attach actions to grammar rules
+Runtime environment: activation records and the stack
 `;

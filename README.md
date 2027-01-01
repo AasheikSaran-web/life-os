@@ -10,7 +10,7 @@ To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 - `core.js`: storage, dates and shared figures
 - `views.js`, `pages.js`: what each page shows
 - `phd.js`: the PhD page, its steps and entry rules
-- `learn-data.js`, `learn-links.js`, `learn.js`: 728 concepts, where to learn each one, and the daily review page
+- `learn-data.js`, `learn-links.js`, `learn.js`: 896 concepts, where to learn each one, and the daily review page
 - `viz.js`: animations and picture-style charts
 - `markets.js`: icons, the skyline and the Markets page
 - `app.js`, `forms.js`: buttons, forms, the timer and startup

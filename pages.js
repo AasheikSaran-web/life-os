@@ -45,6 +45,7 @@ VIEWS.papers = () => {
   return head('Papers', `${n} of 200 read. ${pace(n, papersDue())}. Machine learning ${count('ML')} of 100, AI accelerators ${count('AI')} of 100.`) + bar(n / 200, `${n} of 200 papers read`) +
   `<div class="filters"><div role="group" aria-label="Show">${[['week', 'This week'], ['todo', 'Unread'], ['read', 'Read'], ['ML', 'Machine learning'], ['AI', 'AI accelerators'], ['all', 'All']].map(([k, l]) => `<button type="button" aria-pressed="${ui.paper === k}" data-act="filter" data-arg="${k}">${l}</button>`).join('')}</div>
   <input type="search" id="paper-q" data-input="q" value="${esc(ui.q)}" placeholder="Search papers" aria-label="Search papers"></div>
+  <p class="note">New to reading papers? Start with the ${away(readUrl(1), 'three-pass method')}.</p>
   <section>${ids.length ? `<ul>${ids.map(i => paperRow(i).slice(0, -5) + `<input class="plain takeaway" id="pn-${i}" data-change="paperNote" data-arg="${i}" maxlength="2000" value="${esc(S.paperNotes[i])}" placeholder="One-line takeaway" aria-label="Takeaway from ${esc(PAPERS[i][0])}"><small class="due">By ${fmt(PAPERS[i][2])}</small></li>`).join('')}</ul>` : empty('No papers match.')}</section>` + paperMap();
 };
 
