@@ -73,6 +73,12 @@ const ACT = {
   delNote(a) { undoable('Note deleted.', () => { S.notes = S.notes.filter(t => t.id !== a); }); },
   book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); if (S.books[a]) celebrate('Another book finished!'); },
   paper(a) { if (S.papers[a]) delete S.papers[a]; else S.papers[a] = today(); commit(); },
+  phd(a) {
+    const P = S.phd, s = phdSteps().find(x => x.id === a); if (!s) return;
+    if (P.done[a]) delete P.done[a]; else P.done[a] = today();
+    commit(); if (P.done[a] && ['s6', 'e3', 'e5'].includes(a)) celebrate('Big PhD step done!');
+  },
+  delPhd(a) { undoable('Step deleted.', () => { S.phd.own = S.phd.own.filter(s => s.id !== a); delete S.phd.done[a]; }); },
   water(a) {
     const d = today(), was = S.water[d] || 0, ml = Math.min(20000, Math.max(0, was + +a)), h = S.habits.find(x => x.id === 'h1' && /water/i.test(x.name));
     if (ml) S.water[d] = ml; else delete S.water[d];

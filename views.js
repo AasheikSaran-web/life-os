@@ -1,7 +1,7 @@
 'use strict';
 // Shared pieces, charts, and the Today, Habits, Tasks and Week pages. Each page returns HTML.
 const PAGES = [['today', 'Today'], ['habits', 'Habits'], ['tasks', 'Tasks'], ['week', 'Week'], ['health', 'Health'], ['books', 'Books'],
-  ['papers', 'Papers'], ['money', 'Money'], ['markets', 'Markets'], ['journal', 'Journal'], ['notes', 'Notes'], ['focus', 'Focus'], ['settings', 'Settings']];
+  ['papers', 'Papers'], ['phd', 'PhD'], ['money', 'Money'], ['markets', 'Markets'], ['journal', 'Journal'], ['notes', 'Notes'], ['focus', 'Focus'], ['settings', 'Settings']];
 const ui = { month: today().slice(0, 7), week: monday(today()), paper: 'week', q: '', note: null, jday: today(), hday: today(), mins: 25, capture: 'task', editBook: null, menu: false, symbol: 'BSE:SENSEX' };
 
 const check = (id, on, act, arg, label) => `<button type="button" role="checkbox" class="check" id="${id}" aria-checked="${on}" aria-label="${esc(label)}" data-act="${act}" data-arg="${esc(arg)}"></button>`;
@@ -79,6 +79,7 @@ VIEWS.today = () => {
   <ul>${weekPapers().map(paperRow).join('')}</ul></section>
   <section class="c-money"><h2>${icon('money')}Also</h2><dl class="stats"><div><dt>Papers this year</dt><dd>${pr} of 200</dd><dd>${pace(pr, papersDue())}</dd></div>
   <div><dt>Spent this month</dt><dd>${inr(mm.out)}</dd><dd>${S.budget ? `of ${inr(S.budget)}` : 'No budget set'}</dd></div><div><dt>Focus today</dt><dd>${S.focus[d] || 0} min</dd><dd><a href="#focus">Start a session</a></dd></div></dl></section>
+  <section class="c-phd"><h2>${icon('phd')}PhD in 2029</h2><ul>${phdNext().slice(0, 1).map(s => phdRow(s, 't')).join('') || '<li>Every step is done.</li>'}</ul><p class="note"><a href="#phd">See your road to 2029</a></p></section>
   </div></div>`;
 };
 

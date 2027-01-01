@@ -29,6 +29,7 @@ const FORM = {
     S.watch = [...watchlist(), [s, f.title.trim() || s.split(':')[1]]]; ui.symbol = s;
   },
   hold(f) { if (!f.name.trim()) return 'Name the holding first.'; S.holdings.push({ id: uid(), name: f.name.trim(), qty: +f.qty, buy: +f.buy, now: f.now === '' ? +f.buy : +f.now }); },
+  phd(f) { if (!f.text.trim()) return 'Name the step first.'; if (!isDate(f.due)) return 'Pick a date for the step.'; S.phd.own.push({ id: uid(), lane: f.lane, due: f.due, text: f.text.trim(), note: '', own: true }); },
   budget(f) { S.budget = +f.budget; toast('Budget saved.'); },
   book(f) { if (!f.title.trim()) return 'Type a title first.'; const w = +f.w, d = BOOKS[w - 1]; if (f.title.trim() === d[0] && f.author.trim() === d[1]) delete S.bookEdits[w]; else S.bookEdits[w] = [f.title.trim(), f.author.trim()]; ui.editBook = null; }
 };
@@ -51,6 +52,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
   const k = e.target.dataset.input, v = e.target.value;
   if (k === 'q') { ui.q = v; render(); }
+  if (k === 'phdNote') { S.phd.notes[e.target.dataset.arg] = v; save(); }
   if (k === 'journal') { const j = S.journal[ui.jday] || { mood: 0 }; S.journal[ui.jday] = { mood: j.mood, text: v }; save(); }
   if (k === 'noteTitle' || k === 'noteText') {
     const n = S.notes.find(x => x.id === e.target.dataset.arg); if (!n) return;
@@ -66,6 +68,8 @@ document.addEventListener('change', e => {
   if (k === 'hday' && isDate(v)) { ui.hday = v; render(false); }
   if (k === 'jday' && isDate(v)) { ui.jday = v; render(false); }
   if (k === 'habitName') { const h = S.habits.find(x => x.id === a); if (h && v.trim()) { h.name = v.trim(); save(); } else render(); }
+  if (k === 'letterName') { S.phd.letters[a].name = v.trim(); save(); }
+  if (k === 'letterStage') { S.phd.letters[a].stage = +v; commit(); }
   if (k === 'motion') { S.motion = e.target.checked; commit(); }
   if (k === 'tape') { S.tape = e.target.checked; commit(); }
   if (k === 'holdPrice') { const h = S.holdings.find(x => x.id === a), n = numOr(v); if (h && n != null && n >= 0) h.now = n; commit(); }
