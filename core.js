@@ -25,7 +25,7 @@ const fresh = () => ({
   habits: DEFAULT_HABITS.map((name, i) => ({ id: 'h' + (i + 1), name, from: PLAN_START })),
   ticks: {}, tasks: [], events: [], goal: null, weights: {}, health: {}, stepsGoal: 8000,
   books: {}, bookEdits: {}, papers: {}, paperNotes: {}, money: [], budget: 0,
-  journal: {}, notes: [], focus: {}, timer: null, backup: null
+  journal: {}, notes: [], focus: {}, timer: null, backup: null, watch: null, holdings: [], tape: true
 });
 
 // A backup file is untrusted input: keep only fields with the expected shape.
@@ -57,6 +57,9 @@ function clean(raw) {
   out.journal = byDate(raw.journal, j => ({ mood: Math.min(5, Math.max(0, num(obj(j).mood) || 0)), text: str(obj(j).text) }));
   out.notes = list(raw.notes, n => ({ id: id(n.id), title: str(n.title, 200), text: str(n.text), at: num(n.at) || 0 }));
   out.focus = byDate(raw.focus, num);
+  if (Array.isArray(raw.watch)) out.watch = raw.watch.filter(w => Array.isArray(w) && /^[A-Z0-9_]+:[A-Z0-9.&_!-]{1,24}$/.test(w[0])).map(w => [w[0], str(w[1], 40) || w[0]]).slice(0, 40);
+  out.holdings = list(raw.holdings, h => num(h.qty) > 0 && num(h.buy) > 0 && ({ id: id(h.id), name: str(h.name, 60), qty: +h.qty, buy: +h.buy, now: Math.max(0, num(h.now) || 0) }));
+  out.tape = raw.tape !== false;
   const t = obj(raw.timer);
   if (num(t.end) && num(t.mins)) out.timer = { end: +t.end, mins: +t.mins };
   out.theme = ['light', 'dark'].includes(raw.theme) ? raw.theme : 'auto';

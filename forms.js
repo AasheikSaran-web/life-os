@@ -23,6 +23,12 @@ const FORM = {
   },
   goal(f) { if (f.by <= f.from) return 'The goal date must be after the start date.'; S.goal = { start: +f.start, target: +f.target, from: f.from, by: f.by }; S.stepsGoal = +f.steps; toast('Goal saved.'); },
   money(f) { S.money.push({ id: uid(), date: f.date, amt: +f.amt, type: f.type, cat: f.cat, note: f.note.trim() }); ui.month = f.date.slice(0, 7); },
+  watch(f) {
+    const s = symbolOf(f.symbol); if (!s) return 'Type a symbol like ITC or NASDAQ:AAPL.';
+    if (watchlist().some(w => w[0] === s)) return 'That is already on your watchlist.';
+    S.watch = [...watchlist(), [s, f.title.trim() || s.split(':')[1]]]; ui.symbol = s;
+  },
+  hold(f) { if (!f.name.trim()) return 'Name the holding first.'; S.holdings.push({ id: uid(), name: f.name.trim(), qty: +f.qty, buy: +f.buy, now: f.now === '' ? +f.buy : +f.now }); },
   budget(f) { S.budget = +f.budget; toast('Budget saved.'); },
   book(f) { if (!f.title.trim()) return 'Type a title first.'; const w = +f.w, d = BOOKS[w - 1]; if (f.title.trim() === d[0] && f.author.trim() === d[1]) delete S.bookEdits[w]; else S.bookEdits[w] = [f.title.trim(), f.author.trim()]; ui.editBook = null; }
 };
@@ -55,6 +61,8 @@ document.addEventListener('change', e => {
   if (k === 'hday' && isDate(v)) { ui.hday = v; render(false); }
   if (k === 'jday' && isDate(v)) { ui.jday = v; render(false); }
   if (k === 'habitName') { const h = S.habits.find(x => x.id === a); if (h && v.trim()) { h.name = v.trim(); save(); } else render(); }
+  if (k === 'tape') { S.tape = e.target.checked; commit(); }
+  if (k === 'holdPrice') { const h = S.holdings.find(x => x.id === a), n = numOr(v); if (h && n != null && n >= 0) h.now = n; commit(); }
   if (k === 'paperNote') { if (v.trim()) S.paperNotes[a] = v.trim(); else delete S.paperNotes[a]; save(); }
 });
 
@@ -88,6 +96,8 @@ load();
 addEventListener('hashchange', go);
 // Another tab saved: pick up its version so neither overwrites the other.
 addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
+addEventListener('online', liveFrames); addEventListener('offline', liveFrames);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', liveFrames);
 go(); tick();
 setInterval(tick, 1000);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

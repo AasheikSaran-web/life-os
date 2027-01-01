@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.tradingview-widget.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="A private daily dashboard for habits, tasks, health, reading and money.">
@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav id="nav" aria-label="Sections"></nav>
-<main id="main" tabindex="-1"></main>
+<div class="page"><div id="tape" hidden></div><main id="main" tabindex="-1"></main></div>
 <div id="tip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Life OS needs JavaScript to run.</noscript>
@@ -24,6 +24,7 @@
 <script src="core.js"></script>
 <script src="views.js"></script>
 <script src="pages.js"></script>
+<script src="markets.js"></script>
 <script src="app.js"></script>
 <script src="forms.js"></script>
 </body>

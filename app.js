@@ -12,8 +12,13 @@ function render(keepDrafts = true) {
   }));
   const scrolls = [...main.querySelectorAll('.scroll')].map(x => x.scrollLeft);
   document.documentElement.dataset.theme = S.theme === 'auto' ? '' : S.theme;
-  $('#nav').innerHTML = `<a class="brand" href="#today">Life OS</a><button type="button" id="menu" class="menu" aria-expanded="${ui.menu}" data-act="menu">${ui.menu ? 'Close' : 'All pages'}</button><ul class="${ui.menu ? 'open' : ''}">${PAGES.map(([k, l]) => `<li><a id="nav-${k}" href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul>`;
-  main.innerHTML = (loadProblem ? `<p class="alert" role="alert">${esc(loadProblem)}</p>` : '') + VIEWS[view]();
+  $('#nav').innerHTML = `<a class="brand" href="#today">Life OS</a><button type="button" id="menu" class="menu" aria-expanded="${ui.menu}" data-act="menu">${ui.menu ? 'Close' : 'All pages'}</button><ul class="${ui.menu ? 'open' : ''}">${PAGES.map(([k, l]) => `<li class="c-${k}"><a id="nav-${k}" href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${icon(k)}${l}</a></li>`).join('')}</ul>`;
+  document.body.dataset.view = view;
+  // On Markets, refresh the parts around the chart and leave the chart frame alone.
+  const fresh = (loadProblem ? `<p class="alert" role="alert">${esc(loadProblem)}</p>` : '') + VIEWS[view]();
+  if (same && $('#chart')) { const t = document.createElement('template'); t.innerHTML = fresh; for (const id of ['mk-top', 'mk-body']) document.getElementById(id).innerHTML = t.content.getElementById(id).innerHTML; }
+  else main.innerHTML = fresh;
+  liveFrames();
   main.dataset.view = view;
   document.title = (view === 'today' ? '' : PAGES.find(p => p[0] === view)[1] + ' | ') + 'Life OS';
   drafts.forEach(([form, name, value]) => { const el = main.querySelector(`form[data-form="${form}"] [name="${name}"]`); if (el) el.value = value; });
@@ -62,6 +67,9 @@ const ACT = {
   delNote(a) { undoable('Note deleted.', () => { S.notes = S.notes.filter(t => t.id !== a); }); },
   book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); },
   paper(a) { if (S.papers[a]) delete S.papers[a]; else S.papers[a] = today(); commit(); },
+  symbol(a) { ui.symbol = a; render(); },
+  delWatch(a) { undoable('Removed from your watchlist.', () => { S.watch = watchlist().filter(w => w[0] !== a); if (ui.symbol === a && S.watch.length) ui.symbol = S.watch[0][0]; }); },
+  delHold(a) { undoable('Holding deleted.', () => { S.holdings = S.holdings.filter(h => h.id !== a); }); },
   editBook(a) { ui.editBook = +a || null; render(false); },
   filter(a) { ui.paper = a; render(); },
   month(a) { const [y, m] = ui.month.split('-').map(Number); ui.month = iso(new Date(y, m - 1 + +a, 1)).slice(0, 7); render(false); },
