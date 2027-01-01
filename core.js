@@ -21,7 +21,7 @@ const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const isDate = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(toDate(s)) && iso(toDate(s)) === s;
 
 const fresh = () => ({
-  v: 1, theme: 'auto',
+  v: 1, water4: true, theme: 'auto',
   habits: DEFAULT_HABITS.map((name, i) => ({ id: 'h' + (i + 1), name, from: PLAN_START })),
   ticks: {}, tasks: [], events: [], goal: null, weights: {}, health: {}, stepsGoal: 8000,
   books: {}, bookEdits: {}, papers: {}, paperNotes: {}, money: [], budget: 0,
@@ -40,6 +40,8 @@ function clean(raw) {
   const byNo = (o, f) => Object.fromEntries(Object.entries(obj(o)).filter(([k]) => /^\d{1,3}$/.test(k)).map(([k, v]) => [k, f(v)]).filter(([, v]) => v));
   const day = d => (isDate(d) ? d : '');
   if (Array.isArray(raw.habits)) out.habits = list(raw.habits, h => ({ id: id(h.id), name: str(h.name, 80), from: day(h.from) || PLAN_START }));
+  // One-time change of the starter water habit; a later rename by the person is kept.
+  if (!raw.water4) out.habits.forEach(h => { if (h.id === 'h1' && h.name === 'Drink 2 L of water') h.name = 'Drink 4 L of water'; });
   out.ticks = byDate(raw.ticks, t => Object.fromEntries(Object.entries(obj(t)).filter(([, v]) => v).map(([k]) => [id(k), 1])));
   out.tasks = list(raw.tasks, t => ({ id: id(t.id), text: str(t.text, 300), due: day(t.due), top: !!t.top, done: day(t.done),
     repeat: ['day', 'week', 'month'].includes(t.repeat) ? t.repeat : '', next: t.next ? id(t.next) : '' }));

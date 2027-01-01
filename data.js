@@ -1,6 +1,6 @@
 // The reading plan. No personal entries belong in this file: the repository is public.
 const PLAN_START = '2026-12-28';
-const DEFAULT_HABITS = ["Drink 2 L of water", "Exercise for 30 minutes", "Read 10 pages", "Sleep by 11 pm", "No phone for first hour", "Plan tomorrow"];
+const DEFAULT_HABITS = ["Drink 4 L of water", "Exercise for 30 minutes", "Read 10 pages", "Sleep by 11 pm", "No phone for first hour", "Plan tomorrow"];
 // [title, author], one per week
 const BOOKS = [
   ["Zen and the Art of Motorcycle Maintenance", "Robert M. Pirsig"],
