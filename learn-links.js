@@ -1,328 +1,328 @@
 'use strict';
-// Where to learn each concept, in the same line order as LEARN_TEXT: a Wikipedia article title, or a full link to a paper, guide or tool.
-// Every article was checked to exist on 2 January 2027.
+// One page to learn each concept from, in the same line order as LEARN_TEXT: articles, guides, tools and papers.
+// Checked on 2 January 2027.
 const LEARN_LINKS = `
-Research question
+https://writingcenter.gmu.edu/writing-resources/research-based-writing/how-to-write-a-research-question
 https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf
 https://safari.ethz.ch/architecture/fall2022/doku.php?id=readings
-Originality
-Experiment
-Ablation (artificial intelligence)
-Reproducibility
-Geometric mean
-Standard deviation
-Confidence interval
-Statistical hypothesis test
-Error bar
-Speedup
-Pareto frontier
-Two's complement
-Boolean algebra
-Karnaugh map
-Multiplexer
-Binary decoder
-Fixed-point arithmetic
-Floating-point arithmetic
-Adder (electronics)#Ripple-carry adder
-Carry-lookahead adder
-Kogge–Stone adder
-Carry-save adder
-Booth's multiplication algorithm
-Wallace tree
-Multiply–accumulate operation
-Flip-flop (electronics)
-Flip-flop (electronics)#Timing parameters
-Flip-flop (electronics)
-Clock rate
-Metastability (electronics)
-Metastability (electronics)
-Reset (computing)
-Moore machine
-Mealy machine
-State encoding for low power
-Datapath
-Shift register
-Arbiter (electronics)
+https://www.baeldung.com/cs/ml-drift-anomaly-novelty
+https://www.geeksforgeeks.org/maths/controlled-experiment/
+https://www.baeldung.com/cs/ml-ablation-study
+https://www.geeksforgeeks.org/machine-learning/reproducibility-in-machine-learning/
+https://www.geeksforgeeks.org/maths/geometric-mean/
+https://www.geeksforgeeks.org/maths/difference-between-variance-and-standard-deviation/
+https://www.geeksforgeeks.org/data-science/confidence-interval/
+https://www.geeksforgeeks.org/data-science/understanding-hypothesis-testing/
+https://www.geeksforgeeks.org/maths/standard-error/
+https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-efficiency-and-speedup-in-cache-memory/
+https://www.baeldung.com/cs/defining-multiobjective-algorithms-and-pareto-frontiers
+https://www.geeksforgeeks.org/digital-logic/twos-complement/
+https://www.geeksforgeeks.org/digital-logic/boolean-algebra/
+https://www.geeksforgeeks.org/digital-logic/introduction-of-k-map-karnaugh-map/
+https://www.geeksforgeeks.org/digital-logic/multiplexers-in-digital-logic/
+https://www.geeksforgeeks.org/digital-logic/difference-between-encoder-and-decoder/
+https://www.chipverify.com/digital-fundamentals/fixed-point-arithmetic-in-hardware
+https://www.chipverify.com/digital-fundamentals/floating-point-numbers
+https://vlsiverify.com/verilog/verilog-codes/ripple-carry-adder/
+https://www.geeksforgeeks.org/digital-logic/carry-look-ahead-adder/
+https://www.geeksforgeeks.org/digital-logic/parallel-adder-and-parallel-subtractor/
+https://vlsiverify.com/verilog/verilog-codes/wallace-tree-multiplier/
+https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-booths-algorithm/
+https://vlsiverify.com/verilog/verilog-codes/wallace-tree-multiplier/
+https://www.chipverify.com/fpga/dsp-blocks
+https://www.geeksforgeeks.org/gate/difference-between-flip-flop-and-latch/
+https://www.chipverify.com/static-timing-analysis/setup-and-hold-checks
+https://www.chipverify.com/static-timing-analysis/hold-equation
+https://www.chipverify.com/fpga/fmax-and-the-critical-path
+https://www.chipverify.com/digital-fundamentals/synchronizers-clock-domain-crossing
+https://www.chipverify.com/fpga/synchronizers
+https://www.chipverify.com/fpga/resets-on-fpgas
+https://www.chipverify.com/digital-fundamentals/moore-fsm
+https://www.chipverify.com/digital-fundamentals/mealy-fsm
+https://www.chipverify.com/fpga/state-machines-on-fpgas
+https://www.chipverify.com/computer-architecture/the-datapath
+https://www.chipverify.com/digital-fundamentals/shift-register-circuit
+https://www.chipverify.com/formal-verification/arbiters
 https://zipcpu.com/blog/2021/08/28/axi-rules.html
-Verilog
-Verilog
-SystemVerilog
-Verilog
-Register-transfer level
-Test bench
-Assertion (software development)
-FIFO (electronic)#Synchronous FIFO
+https://www.chipverify.com/verilog/verilog-blocking-non-blocking-statements
+https://www.chipverify.com/verilog/verilog-synthesis
+https://www.chipverify.com/verilog/verilog-parameters
+https://www.chipverify.com/verilog/verilog-generate-block
+https://www.chipverify.com/verilog/verilog-synthesis
+https://www.chipverify.com/verilog/verilog-testbench
+https://www.chipverify.com/systemverilog/systemverilog-assertions
+https://vlsiverify.com/verilog/verilog-codes/synchronous-fifo/
 https://zipcpu.com/blog/2018/07/06/afifo.html
-Gray code
+https://www.chipverify.com/digital-fundamentals/gray-code
 https://zipcpu.com/blog/2019/05/22/skidbuffer.html
-Flow control (data)
-Clock domain crossing
-Flow control (data)
-Pipeline (computing)
-Network throughput
-Retiming
-Loop unrolling
-High-level synthesis
-High-level synthesis
-Static timing analysis
-Random testing
-Code coverage
-Universal Verification Methodology
-SystemVerilog
-Universal Verification Methodology
-Formal verification
-Model checking
-Advanced eXtensible Interface
-Advanced eXtensible Interface
-Advanced Microcontroller Bus Architecture
-Memory-mapped I/O and port-mapped I/O
-Interrupt
-Direct memory access
-Serial Peripheral Interface
-Lookup table
-Field-programmable gate array
-Field-programmable gate array
-Digital signal processor
-Application-specific integrated circuit
-High-level synthesis
-FPGA prototyping
-MOSFET
-Threshold voltage
-Inverter (logic gate)
-CMOS
-Logical effort
-Fin field-effect transistor
-Multigate device
-RC time constant
-Logical effort
-Processor power dissipation
-Leakage (electronics)
-Dennard scaling
-Dark silicon
-Power–delay product#EDP
-Standard cell
-Logic synthesis
-Logic synthesis
-Static timing analysis
-Process corners
-Clock gating
-Design closure
-Static timing analysis
-Static timing analysis
-Clock skew
-Jitter
-Static timing analysis
-Static timing analysis
-Timing closure
-Floorplan (microelectronics)
-Power network design (IC)
-Placement (electronic design automation)
-Clock signal
-Routing (electronic design automation)
-Routing (electronic design automation)
-Parasitic extraction
-Design rule checking
-Layout versus schematic
-Voltage drop
-Electromigration
-Antenna effect
-Crosstalk
-GDSII
-Voltage and frequency scaling
-Power gating
-Voltage and frequency scaling#Dynamic voltage scaling
-Level shifter
-Power gating
-Power gating
-Subthreshold conduction
-Stuck-at fault
-Scan chain
-Automatic test pattern generation
-Built-in self-test
-JTAG
-Semiconductor device fabrication
-Redundancy (engineering)
-Phase-locked loop
-Delay-locked loop
-Analog-to-digital converter
-Digital-to-analog converter
-Sense amplifier
-SerDes
-Eye pattern
-Multi-project wafer service
+https://www.chipverify.com/formal-verification/valid-ready-pipelines-and-skid-buffers
+https://www.chipverify.com/rtl-synthesis/clock-domain-crossing
+https://www.chipverify.com/soc-design/outstanding-transactions-and-bursts
+https://www.chipverify.com/fpga/pipelining-and-retiming
+https://www.geeksforgeeks.org/computer-networks/difference-between-latency-and-throughput/
+https://www.chipverify.com/fpga/pipelining-and-retiming
+https://www.geeksforgeeks.org/c/loop-unrolling/
+https://www.chipverify.com/fpga/inferring-dsp-blocks
+https://www.chipverify.com/fpga/high-level-synthesis
+https://www.chipverify.com/digital-fundamentals/propagation-delay-critical-path
+https://www.chipverify.com/verification/directed-verification
+https://www.chipverify.com/systemverilog/systemverilog-functional-coverage
+https://www.chipverify.com/uvm/uvm-scoreboard
+https://www.chipverify.com/verification/constraint-random-verification
+https://www.chipverify.com/uvm/uvm-tutorial
+https://www.chipverify.com/formal-verification/what-is-formal-verification
+https://www.chipverify.com/formal-verification/how-bmc-unrolls-a-design
+https://vlsiverify.com/protocols/axi/axi-introduction/
+https://docs.amd.com/r/en-US/ug1399-vitis-hls/How-AXI4-Stream-Works
+https://vlsiverify.com/protocols/apb/
+https://www.chipverify.com/soc-design/memory-mapped-io
+https://www.geeksforgeeks.org/operating-systems/interrupts/
+https://www.geeksforgeeks.org/operating-systems/direct-memory-access/
+https://www.geeksforgeeks.org/electronics-engineering/what-is-serial-peripheral-interface-spi/
+https://www.chipverify.com/fpga/look-up-tables
+https://www.chipverify.com/fpga/logic-blocks-slices-and-carry-chains
+https://www.chipverify.com/fpga/block-ram
+https://www.chipverify.com/fpga/dsp-blocks
+https://www.chipverify.com/fpga/fpga-vs-asic-vs-processor
+https://www.chipverify.com/fpga/high-level-synthesis
+https://www.chipverify.com/fpga/why-prototype-an-asic-on-fpgas
+https://www.geeksforgeeks.org/electronics-engineering/mosfet/
+https://www.chipverify.com/digital-fundamentals/threshold-voltage-channel-formation
+https://www.geeksforgeeks.org/electronics-engineering/cmos-inverter/
+https://www.geeksforgeeks.org/digital-logic/cmos-logic-gate/
+https://www.chipverify.com/digital-fundamentals/gate-sizing-drive-strength
+https://www.geeksforgeeks.org/electronics-engineering/finfet/
+https://www.chipverify.com/physical-design/advanced-nodes
+https://www.chipverify.com/digital-fundamentals/rc-model-of-wire-delay
+https://www.chipverify.com/digital-fundamentals/fanout-loading
+https://www.chipverify.com/digital-fundamentals/cmos-power-components
+https://www.chipverify.com/digital-fundamentals/subthreshold-leakage-short-channel-effects
+https://cartesianproduct.wordpress.com/2013/04/15/the-end-of-dennard-scaling/
+https://cseweb.ucsd.edu/~mbtaylor/papers/taylor_dark_silicon_horsemen_dac_2012.pdf
+https://www.chipverify.com/computer-architecture/ppa-tradeoffs-and-amdahls-law
+https://www.chipverify.com/rtl-synthesis/standard-cell-libraries
+https://www.geeksforgeeks.org/digital-logic/logic-synthesis-in-digital-electronics/
+https://www.chipverify.com/rtl-synthesis/technology-mapping
+https://www.chipverify.com/rtl-synthesis/synthesis-design-constraints
+https://www.chipverify.com/rtl-synthesis/process-corners-explained
+https://www.chipverify.com/physical-design/clock-gating-and-the-clock-tree
+https://www.chipverify.com/rtl-synthesis/analyzing-synthesis-results
+https://www.chipverify.com/static-timing-analysis/what-is-sta
+https://www.chipverify.com/static-timing-analysis/arrival-required-slack
+https://www.chipverify.com/static-timing-analysis/clock-skew-useful-and-harmful
+https://www.chipverify.com/static-timing-analysis/clock-uncertainty
+https://www.chipverify.com/static-timing-analysis/false-paths
+https://www.chipverify.com/static-timing-analysis/multicycle-paths
+https://www.chipverify.com/static-timing-analysis/fixing-hold-violations
+https://www.chipverify.com/physical-design/die-core-and-utilization
+https://www.chipverify.com/physical-design/why-chips-need-a-power-grid
+https://www.chipverify.com/physical-design/global-placement
+https://www.chipverify.com/physical-design/clock-tree-structures
+https://www.chipverify.com/physical-design/routing-basics
+https://www.chipverify.com/physical-design/debugging-congestion
+https://www.chipverify.com/static-timing-analysis/parasitic-extraction-spef
+https://www.vlsi-expert.com/2014/12/design-rule-check.html
+https://www.chipverify.com/physical-design/physical-signoff-checklist
+https://www.chipverify.com/physical-design/ir-drop
+https://www.chipverify.com/physical-design/electromigration
+https://www.chipverify.com/physical-design/antenna-erc-and-density-checks
+https://www.chipverify.com/digital-fundamentals/crosstalk-signal-coupling
+https://www.chipverify.com/physical-design/gdsii-and-layout-layers
+https://www.chipverify.com/soc-design/dvfs
+https://www.chipverify.com/physical-design/power-gating
+https://www.chipverify.com/unified-power-format/upf-multi-voltage-design
+https://www.chipverify.com/unified-power-format/upf-advanced-level-shifters
+https://www.chipverify.com/unified-power-format/upf-isolation-strategies
+https://www.chipverify.com/unified-power-format/upf-retention-strategies
+https://www.chipverify.com/digital-fundamentals/subthreshold-leakage-short-channel-effects
+https://www.chipverify.com/rtl-synthesis/design-for-testability
+https://www.chipverify.com/physical-design/scan-chains-and-placement
+https://www.chipverify.com/rtl-synthesis/design-for-testability
+https://www.chipverify.com/soc-design/soc-level-dft
+https://www.jtag.com/boundary-scan/
+https://www.chipverify.com/physical-design/yield-and-the-cost-of-a-good-die
+https://www.chipverify.com/soc-design/safety-and-reliability
+https://www.chipverify.com/fpga/clocking-resources
+https://www.chipverify.com/fpga/clocking-resources
+https://www.geeksforgeeks.org/electronics-engineering/analog-to-digital-conversion-in-arduino/
+https://www.geeksforgeeks.org/digital-logic/digital-to-analog-conversion/
+https://www.chipverify.com/digital-fundamentals/dram-cell-refresh
+https://www.geeksforgeeks.org/electronics-engineering/high-speed-serdes-serializer-deserializer-interfaces/
+https://www.chipverify.com/fpga/ddr-io-serdes-and-transceivers
+https://www.chipverify.com/physical-design/project-tinytapeout-tile
 https://skywater-pdk.readthedocs.io/en/main/
 https://openlane2.readthedocs.io/en/latest/
-Chiplet
-Three-dimensional integrated circuit
-Post-silicon validation
-Wafer (electronics)
-Instruction set architecture
-Reduced instruction set computer
-RISC-V
-Addressing mode
-Calling convention
-Protection ring
-RISC-V
-Classic RISC pipeline
-Hazard (computer architecture)#Data hazards
-Operand forwarding
-Classic RISC pipeline
-Hazard (computer architecture)#Control hazards (branch hazards)
-Hazard (computer architecture)#Structural hazards
-Tomasulo's algorithm#Exceptions
-Iron law of processor performance
-Amdahl's law
-Gustafson's law
-Little's law
-Roofline model
-Benchmark (computing)
-Computer architecture simulator
-Branch predictor
-Branch predictor
-Branch predictor
-Branch target predictor#BTB
-Branch predictor
-Branch predictor
-Branch predictor
-Instruction-level parallelism
-Scoreboarding
-Tomasulo's algorithm
-Register renaming
-Re-order buffer
-Memory disambiguation
-Memory disambiguation
-Superscalar processor
-Very long instruction word
-Single instruction, multiple data
-Vector processor
-Chaining (vector processing)
-Simultaneous multithreading
-Out-of-order execution
-Locality of reference
-Cache placement policies#Direct-mapped cache
-Cache placement policies
-Cache performance measurement and metric
-Average memory access time
-Cache (computing)
-Cache replacement policies
-Cache inclusion policy
-CPU cache
-Victim cache
-Cache prefetching
-Cache prefetching
-CPU cache
-Scratchpad memory
-Virtual address space
-Page table
-Translation lookaside buffer
-Page fault
-Page (computer memory)#Multiple page sizes
-Page table
-Input–output memory management unit
-Cache coherence
-MESI protocol
-Bus snooping
-Directory-based cache coherence
-False sharing
-Consistency model
-Sequential consistency
-Linearizability
-Compare-and-swap
-Lock (computer science)
-Barrier (computer science)
-Memory barrier
-Non-blocking algorithm
-Transactional memory
-Crossbar switch
-Network topology
-Bisection bandwidth
-Turn restriction routing
-Wormhole switching
-Network on a chip
-Network on a chip
-Single instruction, multiple threads
-Single instruction, multiple threads
-Single instruction, multiple threads
+https://www.chipverify.com/soc-design/chiplets-and-packaging
+https://www.chipverify.com/soc-design/chiplets-and-packaging
+https://www.chipverify.com/post-silicon-validation/what-is-post-silicon-validation
+https://www.chipverify.com/physical-design/yield-and-the-cost-of-a-good-die
+https://www.chipverify.com/computer-architecture/what-an-isa-defines
+https://www.baeldung.com/cs/risc-vs-cisc
+https://www.chipverify.com/computer-architecture/risc-v-rv32i-formats
+https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes/
+https://www.chipverify.com/computer-architecture/calling-convention-and-abi
+https://www.chipverify.com/computer-architecture/privilege-levels-and-csrs
+https://www.chipverify.com/computer-architecture/isa-design-choices
+https://www.chipverify.com/computer-architecture/five-stage-pipeline
+https://www.geeksforgeeks.org/computer-organization-architecture/data-hazards-and-its-handling-methods/
+https://www.geeksforgeeks.org/computer-organization-architecture/operand-forwarding-bypassing/
+https://www.chipverify.com/computer-architecture/load-use-stalls-and-control-hazards
+https://www.chipverify.com/computer-architecture/control-hazard-and-flush
+https://www.baeldung.com/cs/structural-vs-data-hazards
+https://www.chipverify.com/computer-architecture/traps-and-precise-exceptions
+https://www.chipverify.com/computer-architecture/the-performance-equation
+https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-amdahls-law-and-its-proof/
+https://hpc-wiki.info/hpc/Scaling
+https://blog.danslimmon.com/2022/06/07/using-littles-law-to-scale-applications/
+https://docs.nersc.gov/tools/performance/roofline/
+https://www.chipverify.com/computer-architecture/workloads-and-benchmarks
+https://www.chipverify.com/computer-architecture/performance-modeling
+https://www.chipverify.com/computer-architecture/static-prediction-btb-ras
+https://www.chipverify.com/computer-architecture/bimodal-and-gshare-predictors
+https://www.chipverify.com/computer-architecture/bimodal-and-gshare-predictors
+https://www.chipverify.com/computer-architecture/static-prediction-btb-ras
+https://blog.cloudflare.com/branch-predictor/
+https://www.chipverify.com/computer-architecture/static-prediction-btb-ras
+https://www.chipverify.com/computer-architecture/why-branches-hurt
+https://www.geeksforgeeks.org/computer-organization-architecture/instruction-level-parallelism/
+https://www.chipverify.com/computer-architecture/out-of-order-execution
+https://www.chipverify.com/computer-architecture/out-of-order-execution
+https://www.chipverify.com/computer-architecture/out-of-order-execution
+https://www.chipverify.com/computer-architecture/out-of-order-execution
+https://www.chipverify.com/computer-architecture/load-store-queues
+https://www.chipverify.com/computer-architecture/load-store-queues
+https://www.chipverify.com/computer-architecture/superscalar-issue
+https://www.geeksforgeeks.org/computer-organization-architecture/very-long-instruction-word-vliw-architecture/
+https://www.chipverify.com/computer-architecture/simd-vectors-and-multithreading
+https://www.geeksforgeeks.org/computer-organization-architecture/vector-processor-classification/
+https://www.geeksforgeeks.org/computer-organization-architecture/vector-processor-classification/
+https://www.geeksforgeeks.org/operating-systems/simultaneous-multithreading/
+https://www.chipverify.com/computer-architecture/out-of-order-execution
+https://www.geeksforgeeks.org/computer-organization-architecture/locality-of-reference-and-cache-operation-in-cache-memory/
+https://www.baeldung.com/cs/cache-direct-mapping
+https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-direct-mapping-associative-mapping-set-associative-mapping/
+https://www.chipverify.com/computer-architecture/miss-types-and-amat
+https://www.chipverify.com/computer-architecture/miss-types-and-amat
+https://www.geeksforgeeks.org/computer-organization-architecture/write-through-and-write-back-in-cache/
+https://www.geeksforgeeks.org/computer-organization-architecture/cache-replacement-policies/
+https://www.chipverify.com/computer-architecture/multi-level-caches-and-prefetching
+https://www.chipverify.com/computer-architecture/multi-level-caches-and-prefetching
+https://www.chipverify.com/computer-architecture/multi-level-caches-and-prefetching
+https://www.chipverify.com/computer-architecture/multi-level-caches-and-prefetching
+https://www.chipverify.com/computer-architecture/multi-level-caches-and-prefetching
+https://www.chipverify.com/soc-design/arbitration-and-qos
+https://www.chipverify.com/soc-design/sram-scratchpads-and-system-caches
+https://www.baeldung.com/cs/virtual-memory-address
+https://www.chipverify.com/computer-architecture/page-tables-and-address-translation
+https://www.geeksforgeeks.org/operating-systems/translation-lookaside-buffer-tlb-in-paging/
+https://www.geeksforgeeks.org/operating-systems/page-fault-handling-in-operating-system/
+https://www.kernel.org/doc/html/latest/admin-guide/mm/hugetlbpage.html
+https://www.baeldung.com/cs/multi-level-page-tables
+https://docs.kernel.org/driver-api/vfio.html
+https://www.geeksforgeeks.org/operating-systems/cache-coherence/
+https://www.chipverify.com/computer-architecture/cache-coherence-protocols
+https://www.chipverify.com/computer-architecture/snooping-vs-directory-coherence
+https://www.chipverify.com/computer-architecture/snooping-vs-directory-coherence
+https://docs.kernel.org/kernel-hacking/false-sharing.html
+https://www.chipverify.com/computer-architecture/memory-consistency-and-atomics
+https://www.geeksforgeeks.org/system-design/sequential-consistency-in-distributive-systems/
+https://www.geeksforgeeks.org/operating-systems/atomic-operations-in-os/
+https://preshing.com/20150402/you-can-do-any-kind-of-atomic-read-modify-write-operation/
+https://www.geeksforgeeks.org/linux-unix/mutex-lock-for-linux-thread-synchronization/
+https://www.geeksforgeeks.org/python/barrier-objects-python/
+https://docs.kernel.org/core-api/wrappers/memory-barriers.html
+https://preshing.com/20120612/an-introduction-to-lock-free-programming/
+https://en.cppreference.com/w/cpp/language/transactional_memory
+https://www.chipverify.com/soc-design/buses-crossbars-and-nocs
+https://www.geeksforgeeks.org/computer-networks/network-topology/
+https://www.chipverify.com/soc-design/buses-crossbars-and-nocs
+https://www.geeksforgeeks.org/computer-networks/classification-of-routing-algorithms/
+https://www.chipverify.com/soc-design/buses-crossbars-and-nocs
+https://www.chipverify.com/soc-design/buses-crossbars-and-nocs
+https://www.chipverify.com/soc-design/buses-crossbars-and-nocs
+https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html
+https://cvw.cac.cornell.edu/gpu-architecture/gpu-characteristics/simt_warp
+https://cvw.cac.cornell.edu/gpu-architecture/gpu-characteristics/simt_warp
 https://docs.nvidia.com/cuda/cuda-programming-guide/
-High Bandwidth Memory
-CUDA
-Volta (microarchitecture)
-Domain-specific architecture
-Hardware acceleration
-Coarse-grained reconfigurable array
-Dataflow architecture
-Hardware acceleration
-Hardware acceleration
+https://www.techtarget.com/whatis/definition/high-bandwidth-memory
+https://www.geeksforgeeks.org/electronics-engineering/introduction-to-cuda-programming/
+https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9/
+https://www.chipverify.com/soc-design/accelerators-and-hw-sw-partitioning
+https://www.chipverify.com/soc-design/accelerators-and-hw-sw-partitioning
+https://arxiv.org/abs/2004.04509
 https://arxiv.org/abs/1703.09039
-Computer architecture simulator
-Computer architecture simulator
-Gem5
+https://www.chipverify.com/soc-design/accelerators-and-hw-sw-partitioning
+https://www.chipverify.com/soc-design/accelerators-and-hw-sw-partitioning
+https://arxiv.org/abs/1703.09039
+https://www.chipverify.com/soc-design/system-performance-modeling
+https://www.chipverify.com/computer-architecture/performance-modeling
+https://www.gem5.org/documentation/learning_gem5/introduction/
 https://github.com/CMU-SAFARI/ramulator2
-Computer performance
-Design space exploration
-Computer architecture simulator
-Data center
-Latency (engineering)#Tail latency
-Remote direct memory access
-Compute Express Link
-Load balancing (computing)
-Fault tolerance
-Total cost of ownership
-Static random-access memory
-Static random-access memory
-Dynamic random-access memory
-Sense amplifier
-Memory refresh
-Dynamic random-access memory
-Memory geometry
-Dynamic random-access memory
-CAS latency
-Memory timings
-Memory bank
-Memory controller
-Memory controller
-Memory geometry
-Memory controller
+https://www.chipverify.com/computer-architecture/performance-modeling
+https://www.chipverify.com/computer-architecture/cache-sizing-studies
+https://www.gem5.org/documentation/learning_gem5/introduction/
+https://www.baeldung.com/cs/storage-data-centers
+https://research.google/pubs/the-tail-at-scale/
+https://www.geeksforgeeks.org/computer-networks/remote-direct-memory-access-rdma/
+https://computeexpresslink.org/about-cxl/
+https://www.geeksforgeeks.org/system-design/what-is-load-balancer-system-design/
+https://www.geeksforgeeks.org/system-design/fault-tolerance-in-system-design/
+https://www.ibm.com/think/topics/total-cost-of-ownership
+https://www.chipverify.com/digital-fundamentals/the-6t-sram-cell
+https://www.chipverify.com/digital-fundamentals/the-6t-sram-cell
+https://www.chipverify.com/digital-fundamentals/dram-cell-refresh
+https://www.chipverify.com/digital-fundamentals/dram-cell-refresh
+https://www.chipverify.com/digital-fundamentals/dram-cell-refresh
+https://www.chipverify.com/soc-design/dram-organization
+https://www.chipverify.com/soc-design/dram-organization
+https://www.chipverify.com/soc-design/dram-organization
+https://www.chipverify.com/soc-design/memory-bandwidth-budgets
+https://www.systemverilog.io/design/ddr4-basics/
+https://www.chipverify.com/soc-design/dram-organization
+https://www.chipverify.com/soc-design/memory-controllers
+https://www.chipverify.com/soc-design/memory-controllers
+https://www.chipverify.com/soc-design/memory-maps-and-address-decoding
+https://www.chipverify.com/soc-design/memory-controllers
 https://people.inf.ethz.ch/omutlu/pub/memory-systems-research_superfri14.pdf
-Memory controller
-Quality of service
-Memory controller
-Memory refresh
+https://www.chipverify.com/soc-design/arbitration-and-qos
+https://www.chipverify.com/soc-design/arbitration-and-qos
+https://www.chipverify.com/soc-design/memory-controllers
 https://arxiv.org/abs/1712.08304
-Row hammer
+https://arxiv.org/abs/1712.08304
 https://arxiv.org/abs/1904.09724
-Error correction code
-Hamming code
-Chipkill
-Soft error
-ECC memory#Schemes
-Ferroelectricity
-Ferroelectric RAM
-Fe FET
-Hafnium(IV) oxide
-Ferroelectric RAM
-Ferroelectric RAM
-Ferroelectric RAM
-Resistive random-access memory
-Phase-change memory
-Magnetoresistive RAM
-Spin-transfer torque
-Flash memory
-Resistive random-access memory
-Non-volatile memory
-Floating-gate MOSFET
-Multi-level cell
-Flash memory
-Flash memory controller#Flash translation layer (FTL) and mapping
-Write amplification
-Wear leveling
-Flash memory#Vertical NAND
-Random-access memory#Memory wall
+https://arxiv.org/abs/1904.09724
+https://www.geeksforgeeks.org/computer-organization-architecture/what-is-ecc-memory/
+https://www.geeksforgeeks.org/computer-networks/hamming-code-in-computer-network/
+https://www.chipverify.com/post-silicon-validation/soft-errors-and-ecc
+https://www.chipverify.com/post-silicon-validation/soft-errors-and-ecc
+https://www.geeksforgeeks.org/computer-organization-architecture/what-is-ecc-memory/
+https://ferroelectric-memory.com/technology/
+https://ferroelectric-memory.com/technology/
+https://arxiv.org/abs/2504.09713
+https://arxiv.org/abs/2104.13099
+https://arxiv.org/abs/1709.06983
+https://arxiv.org/abs/1709.06983
+https://arxiv.org/abs/2504.09713
+https://www.weebit-nano.com/technology/
+https://doi.org/10.1038/s41565-020-0655-z
+https://www.geeksforgeeks.org/computer-organization-architecture/magnetic-random-access-memory-m-ram/
+https://www.everspin.com/spin-transfer-torque-mram-technology
+https://www.geeksforgeeks.org/operating-systems/what-is-flash-memory/
+https://doi.org/10.1038/s41565-020-0655-z
+https://www.geeksforgeeks.org/computer-organization-architecture/what-is-non-volatile-memory/
+https://www.techtarget.com/searchstorage/definition/floating-gate
+https://www.techtarget.com/searchstorage/definition/multi-level-cell-MLC
+https://codecapsule.com/2014/02/12/coding-for-ssds-part-2-architecture-of-an-ssd-and-benchmarking/
+https://codecapsule.com/2014/02/12/coding-for-ssds-part-3-pages-blocks-and-the-flash-translation-layer/
+https://codecapsule.com/2014/02/12/coding-for-ssds-part-4-advanced-functionalities-and-internal-parallelism/
+https://www.techtarget.com/searchstorage/definition/wear-leveling
+https://www.geeksforgeeks.org/operating-systems/what-is-flash-memory/
+https://arxiv.org/abs/2403.14123
 https://gwern.net/doc/cs/hardware/2014-horowitz-2.pdf
 https://arxiv.org/abs/2012.03112
 https://arxiv.org/abs/2012.03112
-Memory hierarchy
-Virtual memory compression
+https://www.chipverify.com/computer-architecture/the-memory-hierarchy
+https://docs.kernel.org/admin-guide/blockdev/zram.html
 https://arxiv.org/abs/1903.03988
 https://arxiv.org/abs/2012.03112
 https://doi.org/10.1145/3123939.3124544
@@ -332,7 +332,7 @@ https://arxiv.org/abs/2105.12839
 https://arxiv.org/abs/2105.03814
 https://arxiv.org/abs/2105.03814
 https://doi.org/10.1109/isca.2016.12
-Kirchhoff's circuit laws
+https://arxiv.org/abs/2406.08413
 https://doi.org/10.1109/isca.2016.12
 https://doi.org/10.1109/isca.2016.12
 https://doi.org/10.1038/s41565-020-0655-z
@@ -340,99 +340,99 @@ https://doi.org/10.1109/isca.2016.12
 https://doi.org/10.1038/s41565-020-0655-z
 https://doi.org/10.1109/isca.2018.00040
 https://doi.org/10.1109/isca.2018.00040
-In-memory processing
-Wallace tree
-In-memory processing
+https://arxiv.org/abs/2406.08413
+https://vlsiverify.com/verilog/verilog-codes/wallace-tree-multiplier/
+https://arxiv.org/abs/2406.08413
 https://doi.org/10.1145/3297858.3304049
 https://doi.org/10.1038/s41565-020-0655-z
 https://arxiv.org/abs/2211.05838
 https://arxiv.org/abs/2211.05838
 https://arxiv.org/abs/2105.03725
 https://arxiv.org/abs/2105.03725
-Row hammer
+https://arxiv.org/abs/1904.09724
 https://arxiv.org/abs/2309.06180
 https://arxiv.org/abs/2012.03112
-Dot product
-Matrix multiplication
-Eigenvalues and eigenvectors
-Singular value decomposition
-Gradient
-Chain rule
-Jacobian matrix and determinant
-Random variable
-Expected value
-Bayes' theorem
-Normal distribution
-Maximum likelihood estimation
-Entropy (information theory)
-Kullback–Leibler divergence
-Linear regression
-Logistic regression
-Loss function
-Gradient descent
-Overfitting
-Regularization (mathematics)
-Training, validation, and test data sets
-Perceptron
-Activation function
-Multilayer perceptron
-Backpropagation
-Vanishing gradient problem
-Weight initialization
-Universal approximation theorem
-Stochastic gradient descent
-Stochastic gradient descent
+https://www.geeksforgeeks.org/maths/dot-product/
+https://www.baeldung.com/cs/matrix-multiplication-algorithms
+https://www.geeksforgeeks.org/artificial-intelligence/what-is-the-difference-between-eigenvalues-and-eigenvectors/
+https://www.geeksforgeeks.org/machine-learning/singular-value-decomposition/
+https://www.geeksforgeeks.org/data-science/gradient/
+https://www.geeksforgeeks.org/data-science/chain-rule-derivative-in-machine-learning/
+https://www.geeksforgeeks.org/engineering-mathematics/jacobian-method/
+https://www.baeldung.com/cs/random-variables
+https://www.geeksforgeeks.org/maths/expected-value/
+https://www.baeldung.com/cs/bayes-theorem
+https://www.geeksforgeeks.org/maths/normal-distribution/
+https://www.baeldung.com/cs/maximum-likelihood-estimation
+https://www.geeksforgeeks.org/machine-learning/gini-impurity-and-entropy-in-decision-tree-ml/
+https://www.geeksforgeeks.org/machine-learning/kullback-leibler-divergence/
+https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/
+https://www.geeksforgeeks.org/machine-learning/understanding-logistic-regression/
+https://www.geeksforgeeks.org/deep-learning/loss-functions-in-deep-learning/
+https://www.geeksforgeeks.org/machine-learning/what-is-gradient-descent/
+https://www.geeksforgeeks.org/machine-learning/underfitting-and-overfitting-in-machine-learning/
+https://www.geeksforgeeks.org/machine-learning/regularization-in-machine-learning/
+https://www.geeksforgeeks.org/machine-learning/training-vs-testing-vs-validation-sets/
+https://www.geeksforgeeks.org/deep-learning/what-is-perceptron-the-simplest-artificial-neural-network/
+https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/
+https://www.geeksforgeeks.org/deep-learning/multi-layer-perceptron-learning-in-tensorflow/
+https://www.geeksforgeeks.org/machine-learning/backpropagation-in-neural-network/
+https://www.geeksforgeeks.org/deep-learning/vanishing-and-exploding-gradients-problems-in-deep-learning/
+https://www.geeksforgeeks.org/machine-learning/weight-initialization-techniques-for-deep-neural-networks/
+https://www.geeksforgeeks.org/deep-learning/universal-approximation-theorem-for-neural-networks/
+https://www.geeksforgeeks.org/machine-learning/ml-stochastic-gradient-descent-sgd/
+https://www.geeksforgeeks.org/machine-learning/ml-momentum-based-gradient-optimizer-introduction/
 https://arxiv.org/abs/1412.6980
-Learning rate#Learning rate schedule
-Batch normalization
-Dropout (neural networks)
-Early stopping
-Convolutional neural network
+https://www.geeksforgeeks.org/machine-learning/learning-rate-decay/
+https://www.geeksforgeeks.org/computer-vision/what-is-batch-normalization-in-cnn/
+https://www.geeksforgeeks.org/machine-learning/dropout-in-neural-networks/
+https://www.geeksforgeeks.org/machine-learning/regularization-by-early-stopping/
+https://www.geeksforgeeks.org/machine-learning/introduction-convolution-neural-network/
 https://arxiv.org/abs/1603.07285
-Convolutional neural network
-Pooling layer
-Residual neural network
-Convolutional layer#Depthwise separable
+https://www.baeldung.com/cs/cnn-receptive-field-size
+https://www.geeksforgeeks.org/deep-learning/introduction-to-pooling-layer-cnn/
+https://www.baeldung.com/cs/residual-networks
+https://www.geeksforgeeks.org/machine-learning/depth-wise-separable-convolutional-neural-networks/
 https://arxiv.org/abs/1703.09039
-Word embedding
-Attention (machine learning)
+https://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/
+https://jalammar.github.io/illustrated-transformer/
 https://arxiv.org/abs/1706.03762
-Attention (machine learning)
-Transformer (deep learning)
+https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/
+https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/
 https://arxiv.org/abs/1607.06450
-Transformer (deep learning)
-Large language model
-Language model
-Neural scaling law
+https://jalammar.github.io/illustrated-transformer/
+https://www.geeksforgeeks.org/nlp/what-is-tokenization/
+https://www.baeldung.com/cs/large-language-models
+https://www.geeksforgeeks.org/artificial-intelligence/scaling-laws-in-ai/
 https://arxiv.org/abs/2309.06180
 https://arxiv.org/abs/2311.18677
-Softmax function
-Mixture of experts
-Transfer learning
-Fine-tuning (deep learning)
+https://www.baeldung.com/cs/softmax-temperature
+https://www.baeldung.com/cs/mixture-of-experts
+https://www.geeksforgeeks.org/machine-learning/ml-introduction-to-transfer-learning/
+https://www.geeksforgeeks.org/deep-learning/what-is-fine-tuning/
 https://arxiv.org/abs/2106.09685
-Prompt engineering
-Reinforcement learning from human feedback
-Retrieval-augmented generation
-Leakage (machine learning)
-Recurrent neural network
-Long short-term memory
-Graph neural network
-Autoencoder
-Diffusion model
-Reinforcement learning
+https://www.baeldung.com/cs/prompt-engineering
+https://www.geeksforgeeks.org/machine-learning/reinforcement-learning-from-human-feedback/
+https://www.baeldung.com/cs/retrieval-augmented-generation
+https://www.geeksforgeeks.org/machine-learning/data-leakage/
+https://www.baeldung.com/cs/recurrent-neural-networks
+https://www.geeksforgeeks.org/deep-learning/deep-learning-introduction-to-long-short-term-memory/
+https://www.geeksforgeeks.org/deep-learning/what-are-graph-neural-networks/
+https://www.baeldung.com/cs/autoencoders-explained
+https://www.baeldung.com/cs/diffusion-models
+https://www.geeksforgeeks.org/machine-learning/what-is-reinforcement-learning/
 https://arxiv.org/abs/2312.00752
 https://arxiv.org/abs/2106.08295
 https://arxiv.org/abs/2106.08295
-Pruning (artificial neural network)
+https://developer.nvidia.com/blog/how-to-prune-and-distill-llama-3-1-8b-to-an-nvidia-llama-3-1-minitron-4b-model/
 https://arxiv.org/abs/1608.08710
-Knowledge distillation
-Neural architecture search
-Low-rank approximation
-Data parallelism
+https://www.geeksforgeeks.org/machine-learning/knowledge-distillation/
+https://www.geeksforgeeks.org/deep-learning/neural-architecture-and-search-methods/
+https://www.geeksforgeeks.org/machine-learning/eigenvector-computation-and-low-rank-approximations/
+https://huggingface.co/docs/transformers/v4.15.0/parallelism
 https://arxiv.org/abs/1909.08053
 https://arxiv.org/abs/1811.06965
-Collective operation
+https://mpitutorial.com/tutorials/mpi-reduce-and-allreduce/
 https://arxiv.org/abs/1710.03740
 https://arxiv.org/abs/1604.06174
 https://arxiv.org/abs/1909.08053
@@ -449,12 +449,12 @@ https://arxiv.org/abs/1703.09039
 https://arxiv.org/abs/1703.09039
 https://doi.org/10.1109/isca.2016.40
 https://doi.org/10.1145/3373376.3378514
-Loop nest optimization
-Systolic array
+https://www.geeksforgeeks.org/compiler-design/loop-optimization-in-compiler-design/
+https://www.geeksforgeeks.org/computer-organization-architecture/parallel-processing-systolic-arrays/
 https://doi.org/10.1109/mc.1982.1653825
 https://doi.org/10.1109/mc.1982.1653825
 https://arxiv.org/abs/1811.02883
-Tensor Processing Unit
+https://www.geeksforgeeks.org/machine-learning/understanding-tensor-processing-units/
 https://arxiv.org/abs/1704.04760
 https://doi.org/10.1109/hpca47549.2020.00015
 https://doi.org/10.1109/ispass.2019.00042
@@ -465,7 +465,7 @@ https://timeloop.csail.mit.edu/
 https://accelergy.mit.edu/
 https://doi.org/10.1145/3400302.3415639
 https://doi.org/10.1109/isca.2016.40
-Run-length encoding
+https://www.geeksforgeeks.org/dsa/run-length-encoding/
 https://doi.org/10.1109/isca.2016.40
 https://arxiv.org/abs/1807.07928
 https://arxiv.org/abs/1807.07928
@@ -475,11 +475,11 @@ https://arxiv.org/abs/1712.05877
 https://arxiv.org/abs/2106.08295
 https://doi.org/10.1109/micro.2016.7783722
 https://doi.org/10.1109/isca.2018.00069
-Bfloat16 floating-point format
-Block floating point
-Unum (number format)
+https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus
+https://arxiv.org/abs/2302.08007
+https://arxiv.org/abs/1805.08624
 https://doi.org/10.1109/isca.2016.11
-Sparse matrix
+https://www.geeksforgeeks.org/dsa/sparse-matrix-representation/
 https://doi.org/10.1109/hpca47549.2020.00015
 https://doi.org/10.1145/3079856.3080254
 https://doi.org/10.1145/3352460.3358275
@@ -512,92 +512,92 @@ https://aha.stanford.edu/
 https://aha.stanford.edu/
 https://aha.stanford.edu/
 https://aha.stanford.edu/
-Reconfigurable computing
+https://www.chipverify.com/fpga/partial-reconfiguration
 https://priyanka-raina.github.io/publications/
-Non-volatile memory
+https://www.geeksforgeeks.org/computer-organization-architecture/what-is-non-volatile-memory/
 https://priyanka-raina.github.io/publications/
 https://arxiv.org/abs/2206.15472
-Low-power electronics
-Duty cycle
-Energy harvesting
-Video codec
-High Efficiency Video Coding
+https://www.chipverify.com/soc-design/power-domains-and-power-management
+https://www.chipverify.com/soc-design/power-domains-and-power-management
+https://onio.com/article/what-is-energy-harvesting.html
+https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs
+https://developer.nvidia.com/video-codec-sdk
 https://arxiv.org/abs/1903.03273
-Visual odometry
-Motion planning
+https://www.geeksforgeeks.org/machine-learning/odometry/
+https://arxiv.org/abs/1809.05780
 https://arxiv.org/abs/1804.03230
 https://arxiv.org/abs/1809.05780
 https://doi.org/10.1145/3352460.3358302
 https://doi.org/10.1145/3352460.3358302
-UCIe
+https://www.chipverify.com/soc-design/chiplets-and-packaging
 https://doi.org/10.1145/3352460.3358302
 https://doi.org/10.1145/3352460.3358302
-Cerebras Systems
-High Bandwidth Memory
+https://www.cerebras.ai/chip
+https://www.techtarget.com/whatis/definition/high-bandwidth-memory
 https://arxiv.org/abs/1911.09925
 https://www.chisel-lang.org/
 https://arxiv.org/abs/1911.09925
 https://doi.org/10.1109/iccad45719.2019.8942127
 https://doi.org/10.1109/iccad45719.2019.8942127
-Bayesian optimization
+https://www.geeksforgeeks.org/artificial-intelligence/bayesian-optimization-in-machine-learning/
 https://doi.org/10.1145/3282307
 https://arxiv.org/abs/1911.09925
 https://chipyard.readthedocs.io/en/stable/Customization/RoCC-Accelerators.html
-Device driver
-Cache coherence
+https://www.geeksforgeeks.org/operating-systems/device-driver-and-its-purpose/
+https://www.chipverify.com/computer-architecture/multicore-and-shared-memory
 https://arxiv.org/abs/1911.02549
 https://arxiv.org/abs/1911.02549
 https://arxiv.org/abs/1911.02549
-Performance per watt
-International Roadmap for Devices and Systems
+https://arxiv.org/abs/1703.09039
+https://www.chipverify.com/physical-design/advanced-nodes
 https://arxiv.org/abs/1911.02549
 https://arxiv.org/abs/1703.09039
 https://arxiv.org/abs/1703.09039
 https://doi.org/10.1145/3282307
 https://arxiv.org/abs/1703.09039
-Lexical analysis
-Parsing#Parser
-Abstract syntax tree
-Type system#Type checking
-Intermediate representation
-Three-address code
-Control-flow graph
-Basic block
-Dominator (graph theory)
-Static single-assignment form
-Static single-assignment form
-Live-variable analysis
-Reaching definition
-Alias analysis
-Constant folding
-Dead-code elimination
-Common subexpression elimination
-Loop-invariant code motion
-Inline expansion
-Strength reduction
-Peephole optimization
-Instruction selection
-Instruction scheduling
-Register allocation
-Graph coloring
-Register allocation
-Software pipelining
-Automatic vectorization
-Data dependency
-Loop interchange
-Loop fission and fusion
-Polytope model
-Loop nest optimization
-Polytope model
-Polytope model
-LLVM
+https://www.geeksforgeeks.org/compiler-design/introduction-of-lexical-analysis/
+https://www.geeksforgeeks.org/compiler-design/introduction-to-parsing/
+https://www.geeksforgeeks.org/compiler-design/abstract-syntax-tree-vs-parse-tree/
+https://www.geeksforgeeks.org/compiler-design/type-checking-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/introduction-to-intermediate-representationir/
+https://www.geeksforgeeks.org/compiler-design/three-address-code-compiler/
+https://www.geeksforgeeks.org/software-engineering/software-engineering-control-flow-graph-cfg/
+https://www.geeksforgeeks.org/compiler-design/basic-blocks-in-compiler-design/
+https://www.geeksforgeeks.org/dsa/find-the-dominators-for-every-vertex-in-a-given-dag-directed-acyclic-graph/
+https://www.geeksforgeeks.org/compiler-design/static-single-assignment-with-relevant-examples/
+https://mcyoung.xyz/2025/10/21/ssa-1/
+https://www.geeksforgeeks.org/compiler-design/liveliness-analysis-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/data-flow-analysis-compiler/
+https://llvm.org/docs/AliasAnalysis.html
+https://www.geeksforgeeks.org/compiler-design/constant-folding/
+https://www.geeksforgeeks.org/compiler-design/dead-code-elimination/
+https://www.geeksforgeeks.org/compiler-design/common-subexpression-elimination-code-optimization-technique-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/what-is-code-motion/
+https://www.geeksforgeeks.org/compiler-design/function-inlining/
+https://www.geeksforgeeks.org/compiler-design/induction-variable-and-strength-reduction/
+https://www.geeksforgeeks.org/compiler-design/peephole-optimization-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/issues-in-the-design-of-a-code-generator/
+https://llvm.org/docs/CodeGenerator.html
+https://www.geeksforgeeks.org/compiler-design/register-allocation-algorithms-in-compiler-design/
+https://www.geeksforgeeks.org/dsa/graph-coloring/
+https://www.geeksforgeeks.org/compiler-design/register-allocation-algorithms-in-compiler-design/
+https://llvm.org/docs/CodeGenerator.html
+https://llvm.org/docs/Vectorizers.html
+https://www.geeksforgeeks.org/computer-organization-architecture/dependency-vs-hazards/
+https://www.geeksforgeeks.org/compiler-design/loop-optimization-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/loop-optimization-in-compiler-design/
+https://polly.llvm.org/
+https://en.algorithmica.org/hpc/external-memory/oblivious/
+https://polly.llvm.org/
+https://mlir.llvm.org/docs/Dialects/Affine/
+https://aosabook.org/en/v1/llvm.html
 https://llvm.org/docs/WritingAnLLVMNewPMPass.html
 https://mlir.llvm.org/
 https://mlir.llvm.org/docs/DefiningDialects/
 https://mlir.llvm.org/docs/DialectConversion/
 https://mlir.llvm.org/docs/PatternRewriter/
 https://summerofcode.withgoogle.com/
-Automatic differentiation
+https://pytorch.org/blog/computational-graphs-constructed-in-pytorch/
 https://arxiv.org/abs/1802.04799
 https://halide-lang.org/
 https://halide-lang.org/
@@ -605,7 +605,7 @@ https://arxiv.org/abs/1802.04799
 https://openxla.org/xla
 https://arxiv.org/abs/1805.08166
 https://aha.stanford.edu/
-Instruction selection
+https://llvm.org/docs/CodeGenerator.html
 https://arxiv.org/abs/1802.04799
 https://doi.org/10.1109/isca.2016.42
 https://arxiv.org/abs/2004.03082
@@ -615,287 +615,287 @@ https://arxiv.org/abs/2509.15205
 https://circt.llvm.org/
 https://doi.org/10.1109/ispass.2019.00042
 https://arxiv.org/abs/1910.01500
-Ablation (artificial intelligence)
-Version control
+https://www.baeldung.com/cs/ml-ablation-study
+https://www.geeksforgeeks.org/git/version-control-systems/
 https://doi.org/10.1109/dac18074.2021.9586216
-Differential testing
-Fuzzing
-SAT solver
-Satisfiability modulo theories
-Compiler correctness
-Software performance testing
+https://embed.cs.utah.edu/csmith/
+https://llvm.org/docs/LibFuzzer.html
+https://www.geeksforgeeks.org/dsa/2-satisfiability-2-sat-problem/
+https://microsoft.github.io/z3guide/docs/logic/intro/
+https://blog.regehr.org/archives/1722
+https://www.geeksforgeeks.org/software-engineering/software-engineering-regression-testing/
 https://llvm.org/docs/HowToSubmitABug.html
-Threat model
-Symmetric-key algorithm
-Advanced Encryption Standard
-Finite field arithmetic
-Block cipher mode of operation
-Galois/Counter Mode
-Public-key cryptography
-Rijndael S-box
-AES key schedule
-Advanced Encryption Standard
-Galois/Counter Mode
-Hash function
-Hardware random number generator
-Timing attack
-Side-channel attack
-Power analysis
-Power analysis#Differential power analysis
-Power analysis
-Cache timing attack
+https://www.geeksforgeeks.org/computer-networks/threat-modelling/
+https://www.geeksforgeeks.org/ethical-hacking/what-is-a-symmetric-encryption/
+https://www.geeksforgeeks.org/computer-networks/advanced-encryption-standard-aes/
+https://www.geeksforgeeks.org/engineering-mathematics/galois-fields-and-its-properties/
+https://www.geeksforgeeks.org/ethical-hacking/block-cipher-modes-of-operation/
+https://www.cryptosys.net/pki/manpki/pki_aesgcmauthencryption.html
+https://www.geeksforgeeks.org/computer-networks/public-key-encryption/
+https://www.geeksforgeeks.org/computer-networks/advanced-encryption-standard-aes/
+https://braincoke.fr/blog/2020/08/the-aes-key-schedule-explained/
+https://www.geeksforgeeks.org/computer-networks/advanced-encryption-standard-aes/
+https://csrc.nist.gov/pubs/sp/800/38/d/final
+https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/
+https://www.random.org/randomness/
+https://www.bearssl.org/constanttime.html
+https://www.techtarget.com/searchsecurity/definition/side-channel-attack
+https://web.eecs.umich.edu/~genkin/teaching/fall2018/EECS598-12_files/Kocher2011_Article_IntroductionToDifferentialPowe.pdf
+https://web.eecs.umich.edu/~genkin/teaching/fall2018/EECS598-12_files/Kocher2011_Article_IntroductionToDifferentialPowe.pdf
+https://arxiv.org/abs/1605.00681
+https://cr.yp.to/antiforgery/cachetiming-20050414.pdf
 https://arxiv.org/abs/1801.01203
-Differential fault analysis
-Sandbox (computer security)
-Trusted execution environment
-UEFI#Secure Boot
-Trusted Computing
-RISC-V
-Capability Hardware Enhanced RISC Instructions
-Sandbox (computer security)
-Hardware trojan
-Physical unclonable function
-Supply chain attack
-Information flow (information theory)
-Taint checking
-Post-quantum cryptography
-Vulnerability disclosure#Coordinated vulnerability disclosure
-Queueing theory
-Markov chain
-Monte Carlo method
-Regression analysis#Regression model
-Linear programming
-Integer programming
-Dynamic programming
-Big O notation
-Graph traversal
-Shortest path problem
-Simulated annealing
-Genetic algorithm
-Approximation algorithm
-NP-hardness
-Abstract (summary)
+https://www.geeksforgeeks.org/software-engineering/fault-injection-testing-software-engineering/
+https://www.chipverify.com/soc-design/security-architecture
+https://learn.microsoft.com/en-us/azure/confidential-computing/trusted-execution-environment
+https://www.geeksforgeeks.org/computer-networks/what-is-secure-boot/
+https://www.chipverify.com/soc-design/security-architecture
+https://www.chipverify.com/computer-architecture/privilege-levels-and-csrs
+https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/
+https://gvisor.dev/docs/
+https://www.geeksforgeeks.org/computer-networks/hardware-trojan/
+https://www.synopsys.com/glossary/what-is-a-physical-unclonable-function.html
+https://www.baeldung.com/cs/supply-chain-attacks
+https://www.chipverify.com/formal-verification/a-formal-test-plan
+https://arxiv.org/abs/2106.07449
+https://www.nist.gov/cybersecurity/what-post-quantum-cryptography
+https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html
+https://samwho.dev/queueing/
+https://www.geeksforgeeks.org/machine-learning/markov-chain/
+https://www.geeksforgeeks.org/artificial-intelligence/what-is-monte-carlo-simulation/
+https://www.geeksforgeeks.org/machine-learning/what-is-regression-analysis/
+https://www.geeksforgeeks.org/maths/linear-programming/
+https://developers.google.com/optimization/mip
+https://www.geeksforgeeks.org/dsa/introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials/
+https://www.geeksforgeeks.org/dsa/analysis-algorithms-big-o-analysis/
+https://www.geeksforgeeks.org/dsa/difference-between-bfs-and-dfs/
+https://www.geeksforgeeks.org/dsa/dijkstras-shortest-path-algorithm-greedy-algo-7/
+https://www.baeldung.com/cs/simulated-annealing
+https://www.geeksforgeeks.org/dsa/genetic-algorithms/
+https://www.geeksforgeeks.org/dsa/approximation-algorithms/
+https://www.geeksforgeeks.org/dsa/difference-between-np-hard-and-np-complete-problem/
+https://writingcenter.unc.edu/tips-and-tools/abstracts/
 https://simon.peytonjones.org/great-research-paper/
 https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833
 https://simon.peytonjones.org/great-research-paper/
 https://simon.peytonjones.org/great-research-paper/
 https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619
 https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005730
-Elevator pitch
+https://www.indeed.com/career-advice/interviewing/how-to-give-an-elevator-pitch-examples
 https://simon.peytonjones.org/great-research-talk/
 https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030102
 https://simon.peytonjones.org/great-research-talk/
-Learning by teaching
-Peer feedback
+https://fs.blog/feynman-technique/
+https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0020110
 https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030044
 https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
 https://doi.org/10.1145/3282307
 https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
-Lab notebook
-Technology roadmap
+https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004385
+https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
 https://priyanka-raina.github.io/
 https://onurmutlu.org/
 https://eems.mit.edu/
 https://mitcommlab.mit.edu/eecs/commkit/graduate-school-personal-statement/
-Letter of recommendation
-Curriculum vitae
-Career portfolio
-https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030121
+https://www.eecs.mit.edu/academics/graduate-programs/admission-process/graduate-admissions-faqs/
+https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/writing_the_cv.html
+https://www.chipverify.com/chip-design-careers/building-a-portfolio
+https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009330
 https://www.eecs.mit.edu/academics/graduate-programs/admission-process/graduate-admissions-faqs/
 https://ee.stanford.edu/admissions/phd/faq
-Systems design
-https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030121
+https://www.geeksforgeeks.org/system-design/what-is-system-design-learn-system-design/
+https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009330
 https://knight-hennessy.stanford.edu/
 https://www.wipo.int/en/web/patents
-Novelty (patent)
-Startup company
-Moore's law
-Backside power delivery
-Optical computing
-Neuromorphic computing
-Quantum computing
-Cryogenic processor
-Approximate computing
+https://www.geeksforgeeks.org/blogs/patents/
+https://paulgraham.com/startupideas.html
+https://www.geeksforgeeks.org/computer-organization-architecture/moores-law/
+https://www.imec-int.com/en/articles/how-power-chips-backside
+https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-optical-computing/
+https://www.baeldung.com/cs/neuromorphic-computing-explained
+https://www.baeldung.com/cs/quantum-computing
+https://arxiv.org/abs/2111.09436
+https://arxiv.org/abs/2307.11124
 https://doi.org/10.1038/s41586-021-03544-w
 https://arxiv.org/abs/2309.07544
-AI agent
-AI agent
+https://arxiv.org/abs/2511.00739
+https://arxiv.org/abs/2511.00739
 https://arxiv.org/abs/2012.03112
-Green computing
-Open-source hardware
+https://www.geeksforgeeks.org/software-engineering/future-of-green-computing/
+https://fossi-foundation.org/
 https://doi.org/10.1109/hpca51647.2021.00018
 https://arxiv.org/abs/2012.03112
-Sandbox (computer security)
-Learning by teaching
-Spaced repetition
-Thesis
-Reflective practice
-Data segment
-Pointer (computer programming)
-C syntax
-Struct (C programming language)
-C dynamic memory allocation
-Evaluation strategy
-Scope (computer programming)
-Recursion (computer science)
-Branch and bound
-Space complexity
-Best, worst and average case
-Recurrence relation
-Master theorem (analysis of algorithms)
-Amortized analysis
-Array (data structure)
-https://usaco.guide/silver/two-pointers
-https://usaco.guide/gold/sliding-window
-Prefix sum
-Maximum subarray problem
-Knuth–Morris–Pratt algorithm
-Bit manipulation
-Linked list
-Doubly linked list
-Cycle detection
-Stack (abstract data type)
-Shunting yard algorithm
-Circular buffer
-Double-ended queue
-Binary tree
-Tree traversal
-Binary search tree
-Binary search tree
-AVL tree
-Red–black tree
-Trie
-Binary heap
-Binary heap
-Priority queue
-Hash table
-Hash table
-Open addressing
-Bloom filter
-Binary search
-Insertion sort
-Merge sort
-Quicksort
-Heapsort
-Radix sort
-Comparison sort
-Divide-and-conquer algorithm
-Quickselect
-Greedy algorithm
-Activity selection problem
-Huffman coding
-Continuous knapsack problem
-Backtracking
-Convex optimization
-Memoization
-Optimal substructure
-Overlapping subproblems
-Knapsack problem
-Change-making problem
-Longest increasing subsequence
-Longest common subsequence
-Edit distance
-Matrix chain multiplication
-Subset sum problem
-Optimal binary search tree
-Floyd–Warshall algorithm
-Held–Karp algorithm
-Adjacency list
-A* search algorithm
-Cycle (graph theory)
-Topological sorting
-Component (graph theory)
-Strongly connected component
-Bipartite graph
-Local search (optimization)
-Bellman–Ford algorithm
-Minimum spanning tree
-Kruskal's algorithm
-Prim's algorithm
-Disjoint-set data structure
-Maximum flow problem
-System call
-Process (computing)
-Process control block
-Fork–exec
-Context switch
-Thread (computing)
-Inter-process communication
-Scheduling (computing)
-Round-robin scheduling
-Race condition
-Critical section
-Semaphore (programming)
-Producer–consumer problem
-Deadlock (computer science)
-Banker's algorithm
-Memory paging
-Page replacement algorithm
-Thrashing (computer science)
-File system
-Inode
-I/O scheduling
-OSI model
-Packet switching
-Bandwidth-delay product
-Cyclic redundancy check
-Medium access control
-Ethernet
-Classless Inter-Domain Routing
-IP fragmentation
-Network address translation
-Distance-vector routing protocol
-Link-state routing protocol
-TCP congestion control
-Network socket
-HTTP
-Entity–relationship model
-Relational model
-Foreign key
-Relational algebra
-Tuple relational calculus
-SQL
-Join (SQL)
-Functional dependency
-Database normalization
-Boyce–Codd normal form
-Database index
-B+ tree
-ACID
-Two-phase locking
-Deterministic finite automaton
-Nondeterministic finite automaton
-Powerset construction
-Regular expression
-DFA minimization
-Pumping lemma for regular languages
-Regular language
-Context-free grammar
-Ambiguous grammar
-Pushdown automaton
-Chomsky hierarchy
-Turing machine
-Undecidable problem
-Halting problem
-Propositional logic
-First-order logic
-Mathematical induction
-Function (mathematics)
-Equivalence relation
-Partially ordered set
-Group (mathematics)
-Combination
-Pigeonhole principle
-Inclusion–exclusion principle
-Generating function
-Connectivity (graph theory)
-Matching (graph theory)
-Eulerian path
-Derivative
-Integral
-LU decomposition
-Poisson distribution
-Control unit
-Syntax-directed translation
-Call stack
+https://www.chipverify.com/soc-design/security-architecture
+https://fs.blog/feynman-technique/
+https://ncase.me/remember/
+https://matt.might.net/articles/phd-school-in-pictures/
+https://jamesclear.com/annual-review
+https://www.geeksforgeeks.org/c/memory-layout-of-c-program/
+https://www.geeksforgeeks.org/c/c-pointers/
+https://www.geeksforgeeks.org/c/difference-between-array-and-pointers/
+https://www.geeksforgeeks.org/c/c-unions/
+https://www.geeksforgeeks.org/c/dynamic-memory-allocation-in-c-using-malloc-calloc-free-and-realloc/
+https://www.geeksforgeeks.org/c/parameter-passing-techniques-in-c-cpp/
+https://www.geeksforgeeks.org/c/scope-rules-in-c/
+https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2/
+https://www.geeksforgeeks.org/dsa/branch-and-bound-algorithm/
+https://www.geeksforgeeks.org/dsa/g-fact-86/
+https://www.geeksforgeeks.org/dsa/worst-average-and-best-case-analysis-of-algorithms/
+https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/
+https://www.geeksforgeeks.org/dsa/advanced-master-theorem-for-divide-and-conquer-recurrences/
+https://www.geeksforgeeks.org/dsa/introduction-to-amortized-analysis/
+https://www.geeksforgeeks.org/dsa/what-is-array/
+https://www.geeksforgeeks.org/dsa/two-pointers-technique/
+https://www.geeksforgeeks.org/dsa/window-sliding-technique/
+https://www.geeksforgeeks.org/dsa/prefix-sum-array-implementation-applications-competitive-programming/
+https://www.geeksforgeeks.org/dsa/largest-sum-contiguous-subarray/
+https://www.geeksforgeeks.org/dsa/kmp-algorithm-for-pattern-searching/
+https://www.geeksforgeeks.org/dsa/what-is-bit-manipulation/
+https://www.geeksforgeeks.org/dsa/introduction-to-linked-list-data-structure/
+https://www.geeksforgeeks.org/dsa/doubly-linked-list/
+https://www.geeksforgeeks.org/dsa/floyds-cycle-finding-algorithm/
+https://www.geeksforgeeks.org/dsa/stack-data-structure/
+https://www.geeksforgeeks.org/dsa/expression-evaluation/
+https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/
+https://www.geeksforgeeks.org/dsa/deque-set-1-introduction-applications/
+https://www.geeksforgeeks.org/dsa/introduction-to-binary-tree/
+https://www.geeksforgeeks.org/dsa/tree-traversals-inorder-preorder-and-postorder/
+https://www.geeksforgeeks.org/dsa/binary-search-tree-data-structure/
+https://www.geeksforgeeks.org/dsa/deletion-in-binary-search-tree/
+https://www.geeksforgeeks.org/dsa/introduction-to-avl-tree/
+https://www.geeksforgeeks.org/dsa/introduction-to-red-black-tree/
+https://www.geeksforgeeks.org/dsa/trie-insert-and-search/
+https://www.geeksforgeeks.org/dsa/binary-heap/
+https://www.geeksforgeeks.org/dsa/time-complexity-of-building-a-heap/
+https://www.geeksforgeeks.org/dsa/priority-queue-set-1-introduction/
+https://www.geeksforgeeks.org/dsa/hash-table-data-structure/
+https://www.geeksforgeeks.org/dsa/separate-chaining-collision-handling-technique-in-hashing/
+https://www.geeksforgeeks.org/dsa/open-addressing-collision-handling-technique-in-hashing/
+https://www.geeksforgeeks.org/python/bloom-filters-introduction-and-python-implementation/
+https://www.geeksforgeeks.org/dsa/binary-search/
+https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/
+https://www.geeksforgeeks.org/dsa/merge-sort/
+https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+https://www.geeksforgeeks.org/dsa/heap-sort/
+https://www.geeksforgeeks.org/dsa/radix-sort/
+https://www.geeksforgeeks.org/dsa/lower-bound-on-comparison-based-sorting-algorithms/
+https://www.geeksforgeeks.org/dsa/introduction-to-divide-and-conquer-algorithm/
+https://www.geeksforgeeks.org/dsa/quickselect-algorithm/
+https://www.geeksforgeeks.org/dsa/greedy-algorithms/
+https://www.geeksforgeeks.org/dsa/activity-selection-problem-greedy-algo-1/
+https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/
+https://www.geeksforgeeks.org/dsa/fractional-knapsack-problem/
+https://www.geeksforgeeks.org/dsa/introduction-to-backtracking-2/
+https://d2l.ai/chapter_optimization/convexity.html
+https://www.geeksforgeeks.org/dsa/what-is-memoization-a-complete-tutorial/
+https://www.geeksforgeeks.org/dsa/optimal-substructure-property-in-dynamic-programming-dp-2/
+https://www.geeksforgeeks.org/dsa/overlapping-subproblems-property-in-dynamic-programming-dp-1/
+https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/
+https://www.geeksforgeeks.org/dsa/coin-change-dp-7/
+https://www.geeksforgeeks.org/dsa/longest-increasing-subsequence-dp-3/
+https://www.geeksforgeeks.org/dsa/longest-common-subsequence-dp-4/
+https://www.geeksforgeeks.org/dsa/edit-distance-dp-5/
+https://www.geeksforgeeks.org/dsa/matrix-chain-multiplication-dp-8/
+https://www.geeksforgeeks.org/dsa/subset-sum-problem/
+https://www.geeksforgeeks.org/dsa/optimal-binary-search-tree-dp-24/
+https://www.geeksforgeeks.org/dsa/floyd-warshall-algorithm-dp-16/
+https://www.geeksforgeeks.org/dsa/travelling-salesman-problem-using-dynamic-programming/
+https://www.geeksforgeeks.org/dsa/graph-and-its-representations/
+https://www.geeksforgeeks.org/dsa/a-search-algorithm/
+https://www.geeksforgeeks.org/dsa/detect-cycle-in-a-graph/
+https://www.geeksforgeeks.org/dsa/topological-sorting/
+https://www.baeldung.com/cs/graph-connected-components
+https://www.geeksforgeeks.org/dsa/strongly-connected-components/
+https://www.baeldung.com/cs/graphs-bipartite
+https://www.geeksforgeeks.org/artificial-intelligence/local-search-algorithm-in-artificial-intelligence/
+https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/
+https://www.geeksforgeeks.org/dsa/what-is-minimum-spanning-tree-mst/
+https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/
+https://www.geeksforgeeks.org/dsa/prims-minimum-spanning-tree-mst-greedy-algo-5/
+https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/
+https://www.geeksforgeeks.org/dsa/max-flow-problem-introduction/
+https://www.geeksforgeeks.org/operating-systems/introduction-of-system-call/
+https://www.geeksforgeeks.org/operating-systems/process-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/process-table-and-process-control-block-pcb/
+https://www.geeksforgeeks.org/c/difference-fork-exec/
+https://www.geeksforgeeks.org/operating-systems/context-switch-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/thread-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/inter-process-communication-ipc/
+https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/
+https://www.geeksforgeeks.org/operating-systems/round-robin-scheduling-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/race-condition-vulnerability/
+https://www.geeksforgeeks.org/operating-systems/critical-section-in-synchronization/
+https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/
+https://www.geeksforgeeks.org/operating-systems/producer-consumer-problem-using-semaphores-set-1/
+https://www.geeksforgeeks.org/operating-systems/introduction-of-deadlock-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/
+https://www.geeksforgeeks.org/operating-systems/difference-between-paging-and-segmentation/
+https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/
+https://www.geeksforgeeks.org/operating-systems/techniques-to-handle-thrashing/
+https://www.geeksforgeeks.org/operating-systems/file-systems-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/inode-in-operating-system/
+https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/
+https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/
+https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/
+https://hpbn.co/building-blocks-of-tcp/
+https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/
+https://www.geeksforgeeks.org/computer-networks/multiple-access-protocols-in-computer-network/
+https://www.geeksforgeeks.org/computer-networks/what-is-ethernet/
+https://www.geeksforgeeks.org/computer-networks/classless-inter-domain-routing-cidr/
+https://www.baeldung.com/cs/ip-fragmentation-reassembly
+https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/
+https://www.geeksforgeeks.org/computer-networks/distance-vector-routing-dvr-protocol/
+https://www.geeksforgeeks.org/computer-networks/unicast-routing-link-state-routing/
+https://www.geeksforgeeks.org/computer-networks/tcp-congestion-control/
+https://www.geeksforgeeks.org/computer-networks/socket-in-computer-network/
+https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
+https://www.geeksforgeeks.org/dbms/introduction-of-er-model/
+https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/
+https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/
+https://www.geeksforgeeks.org/dbms/introduction-of-relational-algebra-in-dbms/
+https://www.geeksforgeeks.org/dbms/tuple-relational-calculus-trc-in-dbms/
+https://www.geeksforgeeks.org/sql/sql-group-by/
+https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/
+https://www.geeksforgeeks.org/dbms/what-is-functional-dependency-in-dbms/
+https://www.geeksforgeeks.org/dbms/introduction-of-database-normalization/
+https://www.geeksforgeeks.org/dbms/boyce-codd-normal-form-bcnf/
+https://www.geeksforgeeks.org/dbms/indexing-in-databases-set-1/
+https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/
+https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/
+https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/
+https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/
+https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/
+https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/
+https://www.geeksforgeeks.org/theory-of-computation/regular-expressions-regular-grammar-and-regular-languages/
+https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/
+https://www.geeksforgeeks.org/theory-of-computation/pumping-lemma-in-theory-of-computation/
+https://www.geeksforgeeks.org/theory-of-computation-quizzes-gq/closure-properties-of-regular-languages/
+https://www.geeksforgeeks.org/theory-of-computation/what-is-context-free-grammar/
+https://www.geeksforgeeks.org/compiler-design/ambiguous-grammar/
+https://www.geeksforgeeks.org/theory-of-computation/introduction-of-pushdown-automata/
+https://www.geeksforgeeks.org/theory-of-computation/chomsky-hierarchy-in-theory-of-computation/
+https://www.geeksforgeeks.org/theory-of-computation/turing-machine-in-toc/
+https://www.geeksforgeeks.org/theory-of-computation/decidable-and-undecidable-problems-in-theory-of-computation/
+https://www.geeksforgeeks.org/theory-of-computation/halting-problem-in-theory-of-computation/
+https://www.geeksforgeeks.org/engineering-mathematics/proposition-logic/
+https://www.baeldung.com/cs/first-order-logic
+https://www.geeksforgeeks.org/maths/principle-of-mathematical-induction/
+https://www.geeksforgeeks.org/maths/functions/
+https://www.geeksforgeeks.org/maths/equivalence-relations/
+https://www.geeksforgeeks.org/engineering-mathematics/partial-orders-lattices/
+https://www.geeksforgeeks.org/engineering-mathematics/groups-discrete-mathematics/
+https://www.geeksforgeeks.org/maths/difference-between-permutations-and-combinations/
+https://www.baeldung.com/cs/pigeonhole-principle
+https://cp-algorithms.com/combinatorics/inclusion-exclusion.html
+https://www.geeksforgeeks.org/engineering-mathematics/discrete-maths-generating-functions-introduction-prerequisites/
+https://www.geeksforgeeks.org/engineering-mathematics/graph-isomorphisms-connectivity/
+https://www.geeksforgeeks.org/engineering-mathematics/matching-graph-theory/
+https://www.geeksforgeeks.org/engineering-mathematics/euler-hamiltonian-paths/
+https://www.geeksforgeeks.org/maths/introduction-to-derivatives/
+https://www.geeksforgeeks.org/maths/integration/
+https://www.geeksforgeeks.org/engineering-mathematics/l-u-decomposition-system-linear-equations/
+https://www.geeksforgeeks.org/maths/difference-between-binomial-and-poisson-distribution/
+https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-control-unit-and-its-design/
+https://www.geeksforgeeks.org/compiler-design/syntax-directed-translation-in-compiler-design/
+https://www.geeksforgeeks.org/compiler-design/runtime-environments-in-compiler-design/
 `.trim().split('\n');

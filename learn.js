@@ -41,8 +41,9 @@ const dueReviews = () => Object.entries(S.learn.rev).filter(([, [s, d]]) => s < 
 function learnStreak() { const days = new Set(Object.values(S.learn.done)); let d = today(), n = 0; if (!days.has(d)) d = addDays(d, -1); while (days.has(d)) { n++; d = addDays(d, -1); } return n; }
 const learnPace = () => { const n = learnCount(), day = learnDay(), left = Math.max(0, learnQuota() - learnedToday()); return n > day ? `${n - day} ahead` : n + left >= day ? 'On track' : `${day - n} behind`; };
 // Two ways to learn each concept: one page to read, and a video search worded for its field.
-const readUrl = i => { const l = LEARN_LINKS[i]; if (/^https?:/.test(l)) return l; const [t, f] = l.split('#'); return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) + (f ? '#' + encodeURIComponent(f.replace(/ /g, '_')) : ''); };
-const readLabel = i => { const u = readUrl(i); return u.includes('wikipedia.org') ? 'Read on Wikipedia' : /arxiv\.org|doi\.org/.test(u) ? 'Read the paper' : 'Read the guide'; };
+const readUrl = i => LEARN_LINKS[i];
+const SITES = [['geeksforgeeks.org', 'Read on GeeksforGeeks'], ['chipverify.com', 'Read on ChipVerify'], ['baeldung.com', 'Read on Baeldung'], ['arxiv.org', 'Read the paper'], ['doi.org', 'Read the paper']];
+const readLabel = i => (SITES.find(([s]) => readUrl(i).includes(s)) || [, 'Read the article'])[1];
 const watchUrl = i => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${LEARN[i].t} ${LEARN_PARTS[partOf(i)].field} explained`)}`;
 const away = (u, text, label) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"${label ? ` aria-label="${esc(label)}"` : ''}>${text}</a>`;
 const learnLinks = i => `<span class="links2">${away(readUrl(i), readLabel(i))}${away(watchUrl(i), 'Watch videos')}</span>`;
