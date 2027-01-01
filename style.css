@@ -188,7 +188,7 @@ h2 > .ico { display: none; }
 .g-now .lit { animation: glow 2.8s ease-in-out infinite; animation-delay: calc(var(--s) * -3s); } @keyframes glow { 50% { opacity: calc(var(--s) * .62); } }
 
 /* PhD: one colour for each lane, always next to its name */
-.lane-prep { --mark: var(--c-habits); } .lane-st { --mark: var(--c-health); } .lane-eth { --mark: var(--c-tasks); } .lane-mit { --mark: var(--c-books); }
+.lane-work { --mark: var(--c-money); } .lane-prep { --mark: var(--c-habits); } .lane-st { --mark: var(--c-health); } .lane-eth { --mark: var(--c-tasks); } .lane-mit { --mark: var(--c-books); }
 .chart.road { min-width: 760px; } .road .strong { fill: var(--ink); font-weight: 600; font-size: 13px; } .lane { fill: none; stroke: var(--mark); stroke-opacity: .28; stroke-width: 5; stroke-linecap: round; } .gone { fill: none; stroke: var(--mark); stroke-width: 5; stroke-linecap: round; }
 .stop { fill: var(--card); stroke: var(--mark); stroke-width: 3; transition: fill .3s; } .stop.on { fill: var(--mark); } .stop:hover { stroke-width: 6; } .here { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; animation: march 1.2s linear infinite; } @keyframes march { to { stroke-dashoffset: -8; } } .flag path { fill: var(--gold); stroke: var(--gold); stroke-width: 2; }
 .road-key { flex-wrap: wrap; gap: .3rem 1.2rem; } .legend.road-key i { width: 14px; height: 14px; border: 3px solid var(--soft); border-radius: 50%; vertical-align: -2px; } .legend.road-key .on { background: var(--soft); }
@@ -198,6 +198,13 @@ h3 { font-size: 1rem; margin: 1.1rem 0 .2rem; font-weight: 600; } h3 i { display
 .versus > div { display: grid; grid-template-columns: 7rem repeat(3, 1fr); gap: .2rem 1.4rem; padding: .6rem 0; border-top: 1px solid var(--line); } .versus > .vs-head { border: 0; padding-top: 0; } .versus p { margin: 0; } .vs-head strong[class] { border-bottom: 3px solid var(--mark); padding-bottom: .3rem; }
 .profs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.4rem; } .profs h3 { margin-top: 0; font-size: 1.2rem; } .profs .row { padding: .3rem 0; } .profs .row a { text-decoration-thickness: 1px; text-underline-offset: 3px; } .profs .bar { margin: 1rem 0 .4rem; }
 .go { display: flex; gap: 1.1rem; font-weight: 600; margin-top: .8rem; }
+
+/* Learn */
+.c-learn, [data-view="learn"] main { --mark: var(--c-markets); }
+.concept h3 { font-size: 1.75rem; letter-spacing: -.015em; line-height: 1.15; margin: .2rem 0 .3rem; text-wrap: balance; } .concept.review h3 { font-size: 1.3rem; } .concept .where { color: var(--soft); font-size: .9rem; } .concept textarea { margin: .7rem 0 .8rem; } .concept .buttons { align-items: center; } .look { font-weight: 600; }
+.concept blockquote { margin: .6rem 0 .9rem; padding-left: .9rem; border-left: 2px solid var(--mark); white-space: pre-wrap; overflow-wrap: anywhere; }
+.squares i { transition: background .4s, scale .2s; } .squares .on { background: var(--mark); opacity: .55; } .squares .deep { background: var(--mark); } .squares .next { background: none; box-shadow: inset 0 0 0 2px var(--ink); animation: breathe 2.4s ease-in-out infinite; } .squares i:hover { scale: 1.4; }
+.check:disabled { opacity: 1; } section:not(.just) > .concept { animation: arrive .45s var(--ease); }
 
 /* Entrance effects */
 .enter .skyline g { transform-box: fill-box; transform-origin: bottom; animation: build .75s var(--ease) calc(var(--i) * 16ms) backwards; } @keyframes build { from { transform: scaleY(0); } }

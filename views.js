@@ -1,7 +1,7 @@
 'use strict';
 // Shared pieces, charts, and the Today, Habits, Tasks and Week pages. Each page returns HTML.
 const PAGES = [['today', 'Today'], ['habits', 'Habits'], ['tasks', 'Tasks'], ['week', 'Week'], ['health', 'Health'], ['books', 'Books'],
-  ['papers', 'Papers'], ['phd', 'PhD'], ['money', 'Money'], ['markets', 'Markets'], ['journal', 'Journal'], ['notes', 'Notes'], ['focus', 'Focus'], ['settings', 'Settings']];
+  ['papers', 'Papers'], ['learn', 'Learn'], ['phd', 'PhD'], ['money', 'Money'], ['markets', 'Markets'], ['journal', 'Journal'], ['notes', 'Notes'], ['focus', 'Focus'], ['settings', 'Settings']];
 const ui = { month: today().slice(0, 7), week: monday(today()), paper: 'week', q: '', note: null, jday: today(), hday: today(), mins: 25, capture: 'task', editBook: null, menu: false, symbol: 'BSE:SENSEX' };
 
 const check = (id, on, act, arg, label) => `<button type="button" role="checkbox" class="check" id="${id}" aria-checked="${on}" aria-label="${esc(label)}" data-act="${act}" data-arg="${esc(arg)}"></button>`;
@@ -66,6 +66,7 @@ VIEWS.today = () => {
   <section class="c-tasks"><h2>${icon('tasks')}To do <em>${open.length} open</em></h2>${open.length + finished.length ? `<ul>${open.concat(finished).map(taskRow).join('')}</ul>` : empty('Nothing due. Add a task above.')}</section>
   ${eventsOn(d).length ? `<section class="c-week"><h2>${icon('week')}Schedule</h2><ul>${eventsOn(d).map(eventRow).join('')}</ul></section>` : ''}
   </div><div>
+  ${learnCard()}
   ${waterCard()}
   <details id="body-log" class="c-health"><summary><h2>${icon('health')}Body <em>${[S.weights[d] && `${S.weights[d]} kg`, h.steps != null && `${h.steps.toLocaleString('en-IN')} steps`, h.sleep != null && `${h.sleep} h sleep`].filter(Boolean).join(', ') || 'Log today'}</em></h2></summary><form class="grid2" data-form="health"><input type="hidden" name="date" value="${d}">
   ${field('Weight (kg)', `<input id="f-w" name="weight" type="number" step="0.1" min="20" max="400" inputmode="decimal" value="${S.weights[d] ?? ''}">`)}

@@ -53,6 +53,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
   const k = e.target.dataset.input, v = e.target.value;
   if (k === 'q') { ui.q = v; render(); }
+  if (k === 'learnNote') { const i = e.target.dataset.arg; if (v.trim()) S.learn.notes[i] = v; else delete S.learn.notes[i]; save(); }
   if (k === 'phdNote') { S.phd.notes[e.target.dataset.arg] = v; save(); }
   if (k === 'journal') { const j = S.journal[ui.jday] || { mood: 0 }; S.journal[ui.jday] = { mood: j.mood, text: v }; save(); }
   if (k === 'noteTitle' || k === 'noteText') {

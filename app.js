@@ -82,10 +82,25 @@ const ACT = {
   book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); if (S.books[a]) celebrate('Another book finished!'); },
   paper(a) { if (S.papers[a]) delete S.papers[a]; else S.papers[a] = today(); commit(); },
   phd(a) {
-    const P = S.phd, s = phdSteps().find(x => x.id === a); if (!s) return;
+    const P = S.phd, s = phdSteps().find(x => x.id === a); if (!s || s.past) return;
     if (P.done[a]) delete P.done[a]; else P.done[a] = today();
-    commit(); if (P.done[a] && ['s6', 'e3', 'e5', 'm4'].includes(a)) celebrate('Big PhD step done!');
+    commit(); if (P.done[a] && (s.lane === 'work' || ['s6', 'e3', 'e5', 'm4'].includes(a))) celebrate(s.lane === 'work' ? 'Another piece of your work done!' : 'Big PhD step done!');
   },
+  learn(a) {
+    const L = S.learn;
+    if (L.done[a]) { undoable('Marked as not learned.', () => { delete S.learn.done[a]; delete S.learn.rev[a]; }); return; }
+    const was = learnCount(); L.done[a] = today(); L.rev[a] = [0, today()]; ui.more = false; ui.part = null; commit();
+    const n = was + 1, p = LEARN_PARTS[partOf(+a)], whole = LEARN.slice(p.from, p.to).every((_, i) => S.learn.done[p.from + i]);
+    if (whole) celebrate(`${p.name} finished!`); else if (n % 50 === 0) celebrate(`${n} concepts learned!`); else toast(`${n} learned. It comes back for review tomorrow.`);
+  },
+  learnMore() { ui.more = true; render(); },
+  peek(a) { ui.peek = +a; render(); },
+  review(a) {
+    const [i, ok] = a.split(' ').map(Number), r = S.learn.rev[i]; if (!r) return;
+    const stage = ok ? r[0] + 1 : 0; S.learn.rev[i] = [stage, today()]; ui.peek = null; commit();
+    if (stage >= GAPS.length) celebrate('Locked in for good!'); else toast(`Back in ${GAPS[stage]} day${GAPS[stage] > 1 ? 's' : ''}.`);
+  },
+  part(a) { ui.part = +a; render(); },
   delPhd(a) { undoable('Step deleted.', () => { S.phd.own = S.phd.own.filter(s => s.id !== a); delete S.phd.done[a]; }); },
   water(a) {
     const d = today(), was = S.water[d] || 0, ml = Math.min(20000, Math.max(0, was + +a)), h = S.habits.find(x => x.id === 'h1' && /water/i.test(x.name));

@@ -26,7 +26,8 @@ const fresh = () => ({
   ticks: {}, tasks: [], events: [], goal: null, weights: {}, health: {}, stepsGoal: 8000,
   books: {}, bookEdits: {}, papers: {}, paperNotes: {}, money: [], budget: 0,
   journal: {}, notes: [], focus: {}, timer: null, backup: null, watch: null, holdings: [], tape: true, water: {}, motion: true,
-  phd: { done: {}, own: [], letters: [0, 1, 2].map(() => ({ name: '', stage: 0 })), notes: { st: '', eth: '', mit: '' } }
+  phd: { done: {}, own: [], letters: [0, 1, 2].map(() => ({ name: '', stage: 0 })), notes: { st: '', eth: '', mit: '' } },
+  learn: { done: {}, notes: {}, rev: {} } // concept number: day learned, own words, [reviews passed, last day]
 });
 
 // A backup file is untrusted input: keep only fields with the expected shape.
@@ -66,9 +67,12 @@ function clean(raw) {
   out.water = byDate(raw.water, n => { const v = num(n); return v > 0 ? Math.min(v, 20000) : null; });
   const ph = obj(raw.phd), pn = obj(ph.notes);
   out.phd.done = Object.fromEntries(Object.entries(obj(ph.done)).filter(([, v]) => isDate(v)).map(([k, v]) => [id(k), v]));
-  out.phd.own = list(ph.own, s => day(s.due) && ({ id: id(s.id), lane: ['prep', 'st', 'eth', 'mit'].includes(s.lane) ? s.lane : 'prep', due: s.due, text: str(s.text, 200), note: '', own: true }));
+  out.phd.own = list(ph.own, s => day(s.due) && ({ id: id(s.id), lane: ['work', 'prep', 'st', 'eth', 'mit'].includes(s.lane) ? s.lane : 'prep', due: s.due, text: str(s.text, 200), note: '', own: true }));
   out.phd.letters = out.phd.letters.map((l, i) => { const x = obj((Array.isArray(ph.letters) ? ph.letters : [])[i]); return { name: str(x.name, 80), stage: [1, 2, 3].includes(x.stage) ? x.stage : 0 }; });
   out.phd.notes = { st: str(pn.st), eth: str(pn.eth), mit: str(pn.mit) };
+  const ln = obj(raw.learn), inPlan = o => Object.fromEntries(Object.entries(o).filter(([k]) => +k < LEARN.length));
+  out.learn.done = inPlan(byNo(ln.done, day)); out.learn.notes = inPlan(byNo(ln.notes, n => str(n, 2000)));
+  out.learn.rev = Object.fromEntries(Object.keys(out.learn.done).map(k => { const r = Array.isArray(obj(ln.rev)[k]) ? ln.rev[k] : []; return [k, [Math.min(6, Math.max(0, Math.floor(num(r[0]) || 0))), day(r[1]) || out.learn.done[k]]]; }));
   const t = obj(raw.timer);
   if (num(t.end) && num(t.mins)) out.timer = { end: +t.end, mins: +t.mins };
   out.theme = ['light', 'dark'].includes(raw.theme) ? raw.theme : 'auto';
