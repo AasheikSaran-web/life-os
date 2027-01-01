@@ -84,7 +84,7 @@ const ACT = {
   phd(a) {
     const P = S.phd, s = phdSteps().find(x => x.id === a); if (!s) return;
     if (P.done[a]) delete P.done[a]; else P.done[a] = today();
-    commit(); if (P.done[a] && ['s6', 'e3', 'e5'].includes(a)) celebrate('Big PhD step done!');
+    commit(); if (P.done[a] && ['s6', 'e3', 'e5', 'm4'].includes(a)) celebrate('Big PhD step done!');
   },
   delPhd(a) { undoable('Step deleted.', () => { S.phd.own = S.phd.own.filter(s => s.id !== a); delete S.phd.done[a]; }); },
   water(a) {

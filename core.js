@@ -26,7 +26,7 @@ const fresh = () => ({
   ticks: {}, tasks: [], events: [], goal: null, weights: {}, health: {}, stepsGoal: 8000,
   books: {}, bookEdits: {}, papers: {}, paperNotes: {}, money: [], budget: 0,
   journal: {}, notes: [], focus: {}, timer: null, backup: null, watch: null, holdings: [], tape: true, water: {}, motion: true,
-  phd: { done: {}, own: [], letters: [0, 1, 2].map(() => ({ name: '', stage: 0 })), notes: { st: '', eth: '' } }
+  phd: { done: {}, own: [], letters: [0, 1, 2].map(() => ({ name: '', stage: 0 })), notes: { st: '', eth: '', mit: '' } }
 });
 
 // A backup file is untrusted input: keep only fields with the expected shape.
@@ -66,9 +66,9 @@ function clean(raw) {
   out.water = byDate(raw.water, n => { const v = num(n); return v > 0 ? Math.min(v, 20000) : null; });
   const ph = obj(raw.phd), pn = obj(ph.notes);
   out.phd.done = Object.fromEntries(Object.entries(obj(ph.done)).filter(([, v]) => isDate(v)).map(([k, v]) => [id(k), v]));
-  out.phd.own = list(ph.own, s => day(s.due) && ({ id: id(s.id), lane: ['prep', 'st', 'eth'].includes(s.lane) ? s.lane : 'prep', due: s.due, text: str(s.text, 200), note: '', own: true }));
+  out.phd.own = list(ph.own, s => day(s.due) && ({ id: id(s.id), lane: ['prep', 'st', 'eth', 'mit'].includes(s.lane) ? s.lane : 'prep', due: s.due, text: str(s.text, 200), note: '', own: true }));
   out.phd.letters = out.phd.letters.map((l, i) => { const x = obj((Array.isArray(ph.letters) ? ph.letters : [])[i]); return { name: str(x.name, 80), stage: [1, 2, 3].includes(x.stage) ? x.stage : 0 }; });
-  out.phd.notes = { st: str(pn.st), eth: str(pn.eth) };
+  out.phd.notes = { st: str(pn.st), eth: str(pn.eth), mit: str(pn.mit) };
   const t = obj(raw.timer);
   if (num(t.end) && num(t.mins)) out.timer = { end: +t.end, mins: +t.mins };
   out.theme = ['light', 'dark'].includes(raw.theme) ? raw.theme : 'auto';
