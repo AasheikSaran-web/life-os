@@ -13,3 +13,5 @@ To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 - `viz.js`: animations and picture-style charts
 - `markets.js`: icons, the skyline and the Markets page
 - `app.js`, `forms.js`: buttons, forms, the timer and startup
+
+When any file changes, raise the `?v=` number in `index.html` and the cache number in `sw.js` together, so browsers never mix old and new files.

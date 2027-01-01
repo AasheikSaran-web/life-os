@@ -1,7 +1,7 @@
 // Network first, so a new version shows up at once; the saved copy is used offline.
-const CACHE = 'lifeos-4';
+const CACHE = 'lifeos-5';
 const FILES = ['./', 'index.html', 'style.css', 'data.js', 'core.js', 'views.js', 'viz.js', 'pages.js', 'phd.js', 'markets.js', 'app.js', 'forms.js', 'icon.svg', 'icon-180.png', 'manifest.webmanifest'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lifeos-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
