@@ -89,7 +89,6 @@ VIEWS.phd = () => {
   const left = (d, label, sub) => `<div><dt>${label}</dt><dd>${d > 0 ? d.toLocaleString('en-IN') + (d === 1 ? ' day' : ' days') : d === 0 ? 'Today' : 'Passed'}</dd><dd>${sub}</dd></div>`;
   return head('PhD', 'Priyanka Raina, Onur Mutlu or Vivienne Sze. Starting in 2029.') + bar(n / all.length, `${n} of ${all.length} PhD steps done`) +
   `<section><dl class="stats">${left(toApply, 'To the Stanford and MIT deadline', 'Expected 1 Dec 2028')}${left(toStart, 'To the start of term', 'Around September 2029')}<div><dt>Steps done</dt><dd>${n} of ${all.length}</dd><dd>on your road</dd></div><div><dt>Letters</dt><dd>${P.letters.filter(l => l.stage >= 2).length} of 3</dd><dd>said yes</dd></div></dl></section>
-  <section class="lane-work"><h2>My work <em>${count('work').join(' of ')} done</em></h2><ul>${all.filter(s => s.lane === 'work').map(s => phdRow(s, 'w')).join('')}</ul></section>
   <section><h2>Your three professors</h2><div class="profs">${PHD_PROFS.map(p => { const [a, b] = count(p.lane); return `<article class="lane-${p.lane}"><h3><i></i>${p.name}</h3><small>${p.place}</small><p>${p.work}</p><p>${p.way}</p>
   <div class="bar" role="img" aria-label="${a} of ${b} steps done"><i data-k="prof-${p.lane}" style="--v:${(a / b).toFixed(3)}"></i></div><small>${a} of ${b} steps, ${reads(p)} of ${p.papers.length} paper${p.papers.length > 1 ? 's' : ''} on your list read</small>
   <ul>${p.papers.map(i => `<li class="row ${S.papers[i] ? 'done' : ''}">${check('pp-' + i, !!S.papers[i], 'paper', i, PAPERS[i][0])}<a class="grow" href="${esc(PAPERS[i][6])}" target="_blank" rel="noopener noreferrer">${esc(PAPERS[i][0].split(':')[0])}</a></li>`).join('')}</ul>
@@ -101,4 +100,17 @@ VIEWS.phd = () => {
   <section><h2>PhD steps</h2>${PHD_LANES.slice(1).map(([k, l]) => `<h3 class="lane-${k}"><i></i>${l}<em>${count(k).join(' of ')}</em></h3><ul>${all.filter(s => s.lane === k).map(s => phdRow(s, 'a')).join('')}</ul>`).join('')}
   <form class="inline" data-form="phd"><input name="text" id="new-phd" required maxlength="200" placeholder="Add your own step" aria-label="Your own step" autocomplete="off"><select name="lane" aria-label="Part">${PHD_LANES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input type="date" name="due" required min="2026-01-01" max="2035-12-31" aria-label="Due date"><button>Add</button></form></section>
   <section><h2>Notes</h2><div class="profs">${PHD_LANES.slice(2).map(([k, l]) => field(l, `<textarea id="phn-${k}" data-input="phdNote" data-arg="${k}" rows="5" maxlength="20000" placeholder="Ideas, people, questions">${esc(P.notes[k])}</textarea>`)).join('')}</div></section>`;
+};
+
+// The Progress page: your own projects as a timeline, and how far along everything else is.
+const inDays = n => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 0 ? `In ${n} days` : `${-n} day${n === -1 ? '' : 's'} late`);
+VIEWS.progress = () => {
+  const work = phdSteps().filter(s => s.lane === 'work'), n = work.filter(phdDone).length, next = work.find(s => !phdDone(s)), steps = phdSteps().filter(s => s.lane !== 'work');
+  const papers = Object.keys(S.papers).length, books = Object.keys(S.books).length, lw = lastWeight(), g = S.goal, lost = g && lw ? g.start - lw.kg : 0;
+  const line = (key, name, f, text) => `<li><a href="#${key}">${name}</a><i><b data-k="all-${key}" style="--v:${Math.min(1, Math.max(0, f)).toFixed(3)}"></b></i><span>${text}</span></li>`;
+  return head('Progress', `${n} of ${work.length} projects done.`) + bar(n / work.length, `${n} of ${work.length} projects done`) +
+  (next ? `<section class="upnext"><h2>Next up</h2><h3>${esc(next.text)}</h3><p>${next.label ? esc(next.label) : `${inDays(diff(today(), next.due))}, ${longDate(next.due)}`}</p>${next.note ? `<p class="note">${esc(next.note)}</p>` : ''}</section>` : '') +
+  `<section><h2>My work</h2><ul class="trail">${work.map(s => phdRow(s, 'w').replace('class="row ', `class="row ${s === next ? 'on-now ' : ''}`)).join('')}</ul>
+  <form class="inline" data-form="phd"><input type="hidden" name="lane" value="work"><input name="text" id="new-work" required maxlength="200" placeholder="Add a project" aria-label="New project" autocomplete="off"><input type="date" name="due" required min="2026-01-01" max="2035-12-31" aria-label="Due date"><button>Add</button></form></section>
+  <section><h2>Everything else</h2><ul class="cats">${line('learn', 'Concepts', learnCount() / LEARN.length, `${learnCount()}/${LEARN.length}`)}${line('papers', 'Papers', papers / PAPERS.length, `${papers}/${PAPERS.length}`)}${line('books', 'Books', books / BOOKS.length, `${books}/${BOOKS.length}`)}${line('phd', 'PhD steps', steps.filter(phdDone).length / steps.length, `${steps.filter(phdDone).length}/${steps.length}`)}${g ? line('health', 'Weight goal', lost / (g.start - g.target), `${Math.max(0, lost).toFixed(1)}/${(g.start - g.target).toFixed(0)} kg`) : ''}</ul></section>`;
 };

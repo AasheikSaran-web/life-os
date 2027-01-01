@@ -1,6 +1,6 @@
 'use strict';
 // Shared pieces, charts, and the Today, Habits, Tasks and Week pages. Each page returns HTML.
-const PAGES = [['today', 'Today'], ['habits', 'Habits'], ['tasks', 'Tasks'], ['week', 'Week'], ['health', 'Health'], ['books', 'Books'],
+const PAGES = [['today', 'Today'], ['progress', 'Progress'], ['habits', 'Habits'], ['tasks', 'Tasks'], ['week', 'Week'], ['health', 'Health'], ['books', 'Books'],
   ['papers', 'Papers'], ['learn', 'Learn'], ['phd', 'PhD'], ['money', 'Money'], ['markets', 'Markets'], ['journal', 'Journal'], ['notes', 'Notes'], ['focus', 'Focus'], ['settings', 'Settings']];
 const ui = { month: today().slice(0, 7), week: monday(today()), paper: 'week', q: '', note: null, jday: today(), hday: today(), mins: 25, capture: 'task', editBook: null, menu: false, symbol: 'BSE:SENSEX' };
 
