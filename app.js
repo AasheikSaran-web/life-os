@@ -1,0 +1,84 @@
+'use strict';
+// Navigation, events and the focus timer.
+let view = 'today', shownDay = today();
+
+function render(keepDrafts = true) {
+  const main = $('#main'), active = document.activeElement, focusId = active && active.id, sel = active && active.selectionStart;
+  const same = main.dataset.view === view;
+  // Half-typed form fields survive a re-render of the same page.
+  const drafts = [];
+  if (keepDrafts && same) main.querySelectorAll('form[data-form]').forEach(f => [...f.elements].forEach(el => {
+    if (el.name && el.type !== 'hidden' && (el.tagName === 'SELECT' || el.value !== el.defaultValue)) drafts.push([f.dataset.form, el.name, el.value]);
+  }));
+  const scrolls = [...main.querySelectorAll('.scroll')].map(x => x.scrollLeft);
+  document.documentElement.dataset.theme = S.theme === 'auto' ? '' : S.theme;
+  $('#nav').innerHTML = `<a class="brand" href="#today">Life OS</a><button type="button" id="menu" class="menu" aria-expanded="${ui.menu}" data-act="menu">${ui.menu ? 'Close' : 'All pages'}</button><ul class="${ui.menu ? 'open' : ''}">${PAGES.map(([k, l]) => `<li><a id="nav-${k}" href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul>`;
+  main.innerHTML = (loadProblem ? `<p class="alert" role="alert">${esc(loadProblem)}</p>` : '') + VIEWS[view]();
+  main.dataset.view = view;
+  document.title = (view === 'today' ? '' : PAGES.find(p => p[0] === view)[1] + ' | ') + 'Life OS';
+  drafts.forEach(([form, name, value]) => { const el = main.querySelector(`form[data-form="${form}"] [name="${name}"]`); if (el) el.value = value; });
+  if (same) main.querySelectorAll('.scroll').forEach((x, i) => { x.scrollLeft = scrolls[i] || 0; });
+  else { const now = $('#month-scroll .now'); if (now) $('#month-scroll').scrollLeft = Math.max(0, now.offsetLeft - 420); }
+  $('#tip').hidden = true;
+  const again = focusId && document.getElementById(focusId);
+  if (again) { again.focus({ preventScroll: true }); try { if (sel != null) again.setSelectionRange(sel, sel); } catch (_) { /* not a text field */ } }
+  if (ui.editBook && focusId !== 'edit-book' && $('#edit-book')) $('#edit-book').focus();
+}
+const commit = (keep = true) => { save(); render(keep); };
+
+function go() {
+  const k = location.hash.slice(1);
+  view = Object.hasOwn(VIEWS, k) ? k : 'today'; ui.menu = false; ui.editBook = null;
+  render(false); scrollTo(0, 0);
+}
+
+function completeTask(t) {
+  if (t.done) { // reopening also removes the follow-up it created
+    t.done = '';
+    if (t.next) S.tasks = S.tasks.filter(x => x.id !== t.next || x.done);
+    t.next = '';
+  } else {
+    t.done = today();
+    if (t.repeat) {
+      const step = d => (t.repeat === 'day' ? addDays(d, 1) : t.repeat === 'week' ? addDays(d, 7) : addMonth(d));
+      let due = step(t.due || today());
+      while (due <= today()) due = step(due);
+      t.next = uid();
+      S.tasks.push({ id: t.next, text: t.text, due, top: t.top, done: '', repeat: t.repeat, next: '' });
+    }
+  }
+}
+
+const ACT = {
+  undo() { if (undoText) { S = clean(JSON.parse(undoText)); undoText = null; $('#toast').classList.remove('on'); commit(false); } },
+  menu() { ui.menu = !ui.menu; render(); },
+  habit(a) { const [d, id] = a.split(' '), t = S.ticks[d] || (S.ticks[d] = {}); if (t[id]) delete t[id]; else t[id] = 1; if (!Object.keys(t).length) delete S.ticks[d]; commit(); },
+  delHabit(a) { undoable('Habit deleted.', () => { S.habits = S.habits.filter(h => h.id !== a); }); },
+  task(a) { const t = S.tasks.find(x => x.id === a); if (t) { completeTask(t); commit(); } },
+  star(a) { const t = S.tasks.find(x => x.id === a); if (t) { t.top = !t.top; commit(); } },
+  delTask(a) { undoable('Task deleted.', () => { S.tasks = S.tasks.filter(t => t.id !== a); }); },
+  delEvent(a) { undoable('Event deleted.', () => { S.events = S.events.filter(t => t.id !== a); }); },
+  delMoney(a) { undoable('Entry deleted.', () => { S.money = S.money.filter(t => t.id !== a); }); },
+  delNote(a) { undoable('Note deleted.', () => { S.notes = S.notes.filter(t => t.id !== a); }); },
+  book(a) { if (S.books[a]) delete S.books[a]; else S.books[a] = today(); commit(); },
+  paper(a) { if (S.papers[a]) delete S.papers[a]; else S.papers[a] = today(); commit(); },
+  editBook(a) { ui.editBook = +a || null; render(false); },
+  filter(a) { ui.paper = a; render(); },
+  month(a) { const [y, m] = ui.month.split('-').map(Number); ui.month = iso(new Date(y, m - 1 + +a, 1)).slice(0, 7); render(false); },
+  week(a) { ui.week = +a ? addDays(ui.week, +a) : monday(today()); render(false); },
+  mood(a) { const j = S.journal[ui.jday] || { mood: 0, text: '' }; j.mood = j.mood === +a ? 0 : +a; S.journal[ui.jday] = j; commit(); },
+  jopen(a) { ui.jday = a; render(); scrollTo(0, 0); },
+  newNote() { const n = { id: uid(), title: '', text: '', at: Date.now() }; S.notes.push(n); ui.note = n.id; commit(); $('#nt-' + n.id).focus(); },
+  openNote(a) { ui.note = a; render(); },
+  mins(a) { ui.mins = +a; render(); },
+  start() { S.timer = { end: Date.now() + ui.mins * 6e4, mins: ui.mins }; commit(); },
+  stop() { S.timer = null; commit(); },
+  theme(a) { S.theme = a; commit(); },
+  export() {
+    S.backup = today(); save();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: url, download: `life-os-${today()}.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000); render(); toast('Backup saved to your downloads.');
+  },
+  reset() { if (confirm('Erase everything you have entered in this browser?')) undoable('Everything was erased.', () => { S = fresh(); }); }
+};
