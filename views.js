@@ -56,7 +56,7 @@ const VIEWS = {};
 VIEWS.today = () => {
   const d = today(), w = weekNo(d), hs = S.habits.filter(h => h.from <= d), done = hs.filter(h => ticked(d, h)).length;
   const open = sortTasks(S.tasks.filter(t => !t.done && (t.top || (t.due && t.due <= d)))), finished = S.tasks.filter(t => t.done === d);
-  const h = S.health[d] || {}, lw = lastWeight(), tw = targetOn(d), pr = Object.keys(S.papers).length, mm = monthMoney(d.slice(0, 7));
+  const h = S.health[d] || {}, lw = lastWeight(), tw = targetOn(d);
   const hr = new Date().getHours(), b = w >= 1 && w <= 53 ? book(w) : null;
   return hero(hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + `${rings()}
   <form class="capture" data-form="capture"><select name="kind" aria-label="Add a" id="cap-kind">${[['task', 'Task'], ['event', 'Event today'], ['note', 'Note'], ['spend', 'Expense']].map(([v, l]) => `<option value="${v}" ${ui.capture === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -64,21 +64,18 @@ VIEWS.today = () => {
   <div class="cols"><div>
   <section class="c-habits"><h2>${icon('habits')}Habits <em>${done} of ${hs.length}</em></h2>${hs.length ? `<ul>${hs.map(x => `<li class="row ${ticked(d, x) ? 'done' : ''}">${check('h-' + x.id, ticked(d, x), 'habit', d + ' ' + x.id, x.name)}<span class="grow">${esc(x.name)}</span>${streak(x) ? `<small>${streak(x)} day${streak(x) > 1 ? 's' : ''}</small>` : ''}</li>`).join('')}</ul>` : empty('No habits yet. Add one on the Habits page.')}</section>
   <section class="c-tasks"><h2>${icon('tasks')}To do <em>${open.length} open</em></h2>${open.length + finished.length ? `<ul>${open.concat(finished).map(taskRow).join('')}</ul>` : empty('Nothing due. Add a task above.')}</section>
-  ${radar()}
-  <section class="c-week"><h2>${icon('week')}Schedule</h2>${eventsOn(d).length ? `<ul>${eventsOn(d).map(eventRow).join('')}</ul>` : empty('No events today.')}</section>
+  ${eventsOn(d).length ? `<section class="c-week"><h2>${icon('week')}Schedule</h2><ul>${eventsOn(d).map(eventRow).join('')}</ul></section>` : ''}
   </div><div>
   ${waterCard()}
-  <section class="c-health"><h2>${icon('health')}Body</h2><form class="grid2" data-form="health"><input type="hidden" name="date" value="${d}">
+  <details id="body-log" class="c-health"><summary><h2>${icon('health')}Body <em>${[S.weights[d] && `${S.weights[d]} kg`, h.steps != null && `${h.steps.toLocaleString('en-IN')} steps`, h.sleep != null && `${h.sleep} h sleep`].filter(Boolean).join(', ') || 'Log today'}</em></h2></summary><form class="grid2" data-form="health"><input type="hidden" name="date" value="${d}">
   ${field('Weight (kg)', `<input id="f-w" name="weight" type="number" step="0.1" min="20" max="400" inputmode="decimal" value="${S.weights[d] ?? ''}">`)}
   ${field('Steps', `<input id="f-s" name="steps" type="number" min="0" inputmode="numeric" value="${h.steps ?? ''}">`)}
   ${field('Eaten (kcal)', `<input id="f-e" name="eaten" type="number" min="0" inputmode="numeric" value="${h.eaten ?? ''}">`)}
   ${field('Burned (kcal)', `<input id="f-b" name="burned" type="number" min="0" inputmode="numeric" value="${h.burned ?? ''}">`)}
   ${field('Sleep (hours)', `<input id="f-l" name="sleep" type="number" step="0.25" min="0" max="24" inputmode="decimal" value="${h.sleep ?? ''}">`)}<button>Save today</button></form>
-  <p class="note">${S.goal ? `${lw ? `${lw.kg.toFixed(1)} kg on ${fmt(lw.d)}. ` : ''}Target today is ${tw.toFixed(1)} kg, and ${S.goal.target} kg by ${fmt(S.goal.by)}.` : '<a href="#health">Set a weight goal</a>'}</p></section>
+  <p class="note">${S.goal ? `${lw ? `${lw.kg.toFixed(1)} kg on ${fmt(lw.d)}. ` : ''}Target today is ${tw.toFixed(1)} kg, and ${S.goal.target} kg by ${fmt(S.goal.by)}.` : '<a href="#health">Set a weight goal</a>'}</p></details>
   <section class="c-books"><h2>${icon('books')}Reading</h2>${b ? `<p class="bookline">${check('b-' + w, !!S.books[w], 'book', w, b[0])}<span><strong>${esc(b[0])}</strong><small>${esc(b[1])}, by ${fmt(addDays(weekStart(w), 6))}</small></span></p>` : ''}
   <ul>${weekPapers().map(paperRow).join('')}</ul></section>
-  <section class="c-money"><h2>${icon('money')}Also</h2><dl class="stats"><div><dt>Papers this year</dt><dd>${pr} of 200</dd><dd>${pace(pr, papersDue())}</dd></div>
-  <div><dt>Spent this month</dt><dd>${inr(mm.out)}</dd><dd>${S.budget ? `of ${inr(S.budget)}` : 'No budget set'}</dd></div><div><dt>Focus today</dt><dd>${S.focus[d] || 0} min</dd><dd><a href="#focus">Start a session</a></dd></div></dl></section>
   <section class="c-phd"><h2>${icon('phd')}PhD in 2029</h2><ul>${phdNext().slice(0, 1).map(s => phdRow(s, 't')).join('') || '<li>Every step is done.</li>'}</ul><p class="note"><a href="#phd">See your road to 2029</a></p></section>
   </div></div>`;
 };
@@ -108,5 +105,5 @@ VIEWS.week = () => {
   return head('Week', `${fmt(days[0])} to ${fmt(days[6])}`, `<div class="pager"><button type="button" data-act="week" data-arg="-7" aria-label="Previous week">‹</button><button type="button" data-act="week" data-arg="0">This week</button><button type="button" data-act="week" data-arg="7" aria-label="Next week">›</button></div>`) +
   `<section><form class="inline" data-form="event"><input name="text" id="new-event" required maxlength="200" placeholder="New event" aria-label="New event" autocomplete="off"><input type="date" name="date" required value="${days.includes(today()) ? today() : days[0]}" aria-label="Date"><input type="time" name="time" aria-label="Time"><button>Add event</button></form></section>
   <div class="weekgrid">${days.map(d => { const ts = S.tasks.filter(t => t.due === d && !t.done), ev = eventsOn(d);
-    return `<section class="${d === today() ? 'now' : ''}"><h2>${fmt(d, { weekday: 'short' })} <em>${fmt(d)}</em></h2>${ev.length ? `<ul>${ev.map(eventRow).join('')}</ul>` : ''}${ts.length ? `<ul>${ts.map(t => `<li class="row">${check('w-' + t.id, false, 'task', t.id, t.text)}<span class="grow">${esc(t.text)}</span></li>`).join('')}</ul>` : ''}${ev.length + ts.length ? '' : empty('Free')}</section>`; }).join('')}</div>`;
+    return `<section class="${d === today() ? 'now' : ''}"><h2>${fmt(d, { weekday: 'short' })} <em>${fmt(d)}</em></h2>${ev.length ? `<ul>${ev.map(eventRow).join('')}</ul>` : ''}${ts.length ? `<ul>${ts.map(t => `<li class="row">${check('w-' + t.id, false, 'task', t.id, t.text)}<span class="grow">${esc(t.text)}</span></li>`).join('')}</ul>` : ''}${ev.length + ts.length ? '' : empty('Free')}</section>`; }).join('')}</div>` + radar();
 };

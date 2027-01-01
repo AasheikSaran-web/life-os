@@ -1,5 +1,5 @@
 'use strict';
-// Motion and the picture-style visuals: sky scenery, water glass, week radar, bookshelf and paper map.
+// Motion and the picture-style visuals: water glass, week radar, bookshelf and paper map.
 const WATER = 4000; // ml a day, matching the 4 L habit
 const motionOn = () => S.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Keeps looping scenery in step when the page is redrawn.
@@ -15,6 +15,28 @@ function glide(before, entering) {
   moving.forEach(([e, now]) => { e.style.transition = ''; e.style.setProperty('--v', now); });
 }
 
+// Numbers count up when a page opens, and slide in when they change.
+const NUMS = '.ring strong, .stats dt + dd, h2 em, .head p, h3 em';
+const readTexts = () => [...document.querySelectorAll('#main ' + NUMS.split(', ').join(', #main '))].map(e => e.textContent);
+function countUp(before, entering) {
+  if (!motionOn()) return;
+  const els = [...document.querySelectorAll('#main ' + NUMS.split(', ').join(', #main '))];
+  if (!entering) { if (els.length === before.length) els.forEach((e, i) => { if (e.textContent !== before[i]) e.classList.add('bump'); }); return; }
+  els.filter(e => !e.childElementCount && !e.closest('.head, h2, h3')).forEach(e => {
+    const text = e.textContent, m = text.match(/\d[\d,]*(\.\d+)?/); if (!m) return;
+    const to = +m[0].replace(/,/g, ''), digits = (m[1] || '.').length - 1, t0 = performance.now(); if (!to) return;
+    const step = t => {
+      if (!e.isConnected) return;
+      const f = Math.min(1, Math.max(0, (t - t0) / 800)), n = to * (1 - (1 - f) ** 4);
+      e.textContent = f < 1 ? text.replace(m[0], n.toLocaleString('en-IN', { minimumFractionDigits: digits, maximumFractionDigits: digits })) : text;
+      if (f < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+// Sections wait below the fold and start their entrance when they scroll into view.
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+
 const COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2'];
 function particles(x, y, n, spread, secs) {
   if (!motionOn()) return;
@@ -28,15 +50,9 @@ function particles(x, y, n, spread, secs) {
     { duration: secs * 1000 * (.8 + Math.random() * .4), easing: 'cubic-bezier(.15,.8,.4,1)' }).onfinish = () => p.remove();
   }
 }
-const burst = el => { if (el) { const b = el.getBoundingClientRect(); particles(b.left + b.width / 2, b.top + b.height / 2, 10, 42, .6); } };
 function celebrate(msg) { toast(msg); [.2, .5, .8].forEach((f, i) => setTimeout(() => particles(innerWidth * f, innerHeight * .38, 34, Math.min(260, innerWidth * .4), 1.5), i * 160)); }
 
-// Scenery behind the skyline: stars at night, clouds by day, and a train along the street.
-function scenery(time) {
-  const stars = [...Array(38)].map((_, i) => `<i class="star-dot" style="left:${(i * 61.8) % 100}%;top:${(i * 37.3) % 56}%;--z:${1 + i % 3}px;${phase(3 + i % 4, i * .7)}"></i>`).join('') + `<i class="comet" style="${phase(17)}"></i>`;
-  const cloud = (top, secs, size, shift) => `<svg class="cloud" viewBox="0 0 120 50" style="top:${top}%;width:${size}px;${phase(secs, shift)}"><path d="M22 46a16 16 0 0 1 1-32 24 24 0 0 1 45-5 19 19 0 0 1 29 13 12 12 0 0 1 2 24z"/></svg>`;
-  return `<div class="scenery" aria-hidden="true">${time === 'night' ? stars : cloud(9, 95, 130, 10) + cloud(26, 130, 90, 62) + cloud(4, 160, 170, 118)}</div>`;
-}
+// A train runs along the street under the skyline.
 const train = () => `<i class="train" aria-hidden="true" style="${phase(24)}"></i>`;
 
 function waterCard() {

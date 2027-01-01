@@ -7,7 +7,7 @@ const ICON = {
   phd: 'M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15',
   journal: 'M6 3h12v18H6zM6 3v18M10 8h5M10 12h5', notes: 'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3', focus: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5'
 };
-const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${ICON[k]}"/></svg>`;
 
 // 53 buildings, one per week. Each has seven windows, one per day, lit by the share of habits done.
 function skyline() {
@@ -20,12 +20,11 @@ function skyline() {
   }).join('');
   return `<svg class="skyline" viewBox="0 0 ${53 * W} ${H}" preserveAspectRatio="none" role="img" aria-label="The year as 53 buildings, one per week. Windows light up as you do your habits. Now in week ${now}.">${towers}</svg>`;
 }
-function sky() { const h = new Date().getHours(); return h < 5 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk'; }
 function hero(greeting) {
   const d = today(), w = weekNo(d), t = new Date(), mins = t.getHours() * 60 + t.getMinutes(), up = mins >= 360 && mins < 1110;
   const f = up ? (mins - 360) / 750 : ((mins + 1440 - 1110) % 1440) / 690; // the sun crosses by day, the moon by night
-  return `<header class="hero ${sky()}"><i class="orb ${up ? 'sun' : 'moon'}" style="left:${(60 + 27 * f).toFixed(1)}%;top:${(58 - 46 * Math.sin(Math.PI * f)).toFixed(1)}%"></i>
-  ${scenery(sky())}<div class="hero-text"><p>${greeting}</p><h1>${fmt(d, { weekday: 'long' })}<br>${fmt(d, { day: 'numeric', month: 'long' })}</h1></div>${skyline()}
+  return `<header class="hero"><i class="orb ${up ? 'sun' : 'moon'}" style="left:${(60 + 27 * f).toFixed(1)}%;top:${(58 - 46 * Math.sin(Math.PI * f)).toFixed(1)}%"></i>
+  <div class="hero-text"><p>${greeting}</p><h1>${fmt(d, { weekday: 'long' })}<br>${fmt(d, { day: 'numeric', month: 'long' })}</h1></div>${skyline()}
   <p class="street">${train()}<span>Week ${Math.min(53, Math.max(1, w))} of 53</span><span>${Math.max(0, diff(d, '2027-12-31'))} days left in 2027</span></p></header>`;
 }
 
@@ -50,7 +49,7 @@ const chartHtml = () => frame('advanced-chart', 'Price chart', { symbol: ui.symb
 // Frames live outside the re-rendered part of the page, so ticking a habit does not reload them.
 function live(el, html) { if (!el || el.dataset.src === html) return; el.dataset.src = html; el.innerHTML = html; }
 function liveFrames() {
-  const tape = $('#tape'), show = navigator.onLine && S.tape && (view === 'today' || view === 'markets') && watchlist().length > 0;
+  const tape = $('#tape'), show = navigator.onLine && S.tape && view === 'markets' && watchlist().length > 0;
   tape.hidden = !show; if (show) live(tape, tapeHtml());
   live($('#chart'), navigator.onLine ? chartHtml() : empty('Charts need an internet connection.'));
 }
@@ -70,5 +69,5 @@ VIEWS.markets = () => {
   ${hs.length ? `<div class="scroll"><table class="data hold"><thead><tr><th>Name</th><th>Quantity</th><th>Bought at</th><th>Price now</th><th>Value</th><th>Gain or loss</th><th><span class="vh">Delete</span></th></tr></thead><tbody>${hs.map(h => `<tr><td>${esc(h.name)}<i class="share" data-k="share-${h.id}" style="--v:${(h.qty * h.now / max).toFixed(3)}"></i></td><td>${h.qty}</td><td>₹${h.buy.toLocaleString('en-IN')}</td><td><input type="number" id="hp-${h.id}" min="0" step="any" value="${h.now}" data-change="holdPrice" data-arg="${h.id}" aria-label="Price now for ${esc(h.name)}"></td><td>${inr(h.qty * h.now)}</td><td>${gain(h.qty * (h.now - h.buy), h.qty * h.buy)}</td><td>${del('delHold', h.id, h.name)}</td></tr>`).join('')}</tbody></table></div>` : empty('Add a holding to see its value and gain.')}
   <form class="inline" data-form="hold"><input name="name" required maxlength="60" placeholder="Name" aria-label="Name" autocomplete="off"><input name="qty" type="number" min="0.0001" step="any" required placeholder="Quantity" aria-label="Quantity"><input name="buy" type="number" min="0.01" step="any" required placeholder="Bought at (₹)" aria-label="Bought at, in rupees"><input name="now" type="number" min="0" step="any" placeholder="Price now (₹)" aria-label="Price now, in rupees"><button>Add holding</button></form>
   <p class="note">Type the current price yourself when you want to update a holding; the charts cannot fill it in. Holdings are saved only in this browser.</p></section>
-  <section><h2>Price strip</h2><p><label class="switch"><input type="checkbox" data-change="tape" ${S.tape ? 'checked' : ''}> Show live prices at the top of Today and Markets</label></p><p class="note">Prices and charts come from <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>, which sees your IP address and watchlist, but not your holdings or anything else here. This page is for tracking, not advice.</p></section></div>`;
+  <section><h2>Price strip</h2><p><label class="switch"><input type="checkbox" data-change="tape" ${S.tape ? 'checked' : ''}> Show live prices at the top of this page</label></p><p class="note">Prices and charts come from <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>, which sees your IP address and watchlist, but not your holdings or anything else here. This page is for tracking, not advice.</p></section></div>`;
 };

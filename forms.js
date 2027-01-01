@@ -39,7 +39,8 @@ document.addEventListener('click', e => {
   if (b) {
     const ticking = b.classList.contains('check') && b.getAttribute('aria-checked') === 'false', id = b.id;
     ACT[b.dataset.act](b.dataset.arg);
-    if (ticking) burst(document.getElementById(id));
+    const now = ticking && document.getElementById(id);
+    if (now && now.closest('.row')) now.closest('.row').classList.add('just');
     return;
   }
   if (ui.menu && !e.target.closest('#nav')) { ui.menu = false; render(); }

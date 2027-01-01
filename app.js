@@ -3,7 +3,7 @@
 let view = 'today', shownDay = today();
 
 function render(keepDrafts = true, entering = false) {
-  const before = entering ? {} : readValues();
+  const before = entering ? {} : readValues(), texts = entering ? [] : readTexts();
   const main = $('#main'), active = document.activeElement, focusId = active && active.id, sel = active && active.selectionStart;
   const same = main.dataset.view === view;
   // Half-typed form fields survive a re-render of the same page.
@@ -11,19 +11,23 @@ function render(keepDrafts = true, entering = false) {
   if (keepDrafts && same) main.querySelectorAll('form[data-form]').forEach(f => [...f.elements].forEach(el => {
     if (el.name && el.type !== 'hidden' && (el.tagName === 'SELECT' || el.value !== el.defaultValue)) drafts.push([f.dataset.form, el.name, el.value]);
   }));
+  const open = same ? [...main.querySelectorAll('details[open][id]')].map(x => x.id) : [], known = new Set([...main.querySelectorAll('.row .check')].map(x => x.id));
   const scrolls = [...main.querySelectorAll('.scroll')].map(x => x.scrollLeft);
   document.documentElement.dataset.theme = S.theme === 'auto' ? '' : S.theme;
-  $('#nav').innerHTML = `<a class="brand" href="#today">Life OS</a><button type="button" id="menu" class="menu" aria-expanded="${ui.menu}" data-act="menu">${ui.menu ? 'Close' : 'All pages'}</button><ul class="${ui.menu ? 'open' : ''}">${PAGES.map(([k, l]) => `<li class="c-${k}"><a id="nav-${k}" href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${icon(k)}${l}</a></li>`).join('')}</ul>`;
+  $('#nav').innerHTML = `<a class="brand" href="#today">Life OS</a><button type="button" id="menu" class="menu" aria-expanded="${ui.menu}" data-act="menu">${ui.menu ? 'Close' : 'All pages'}</button><ul class="${ui.menu ? 'open' : ''}">${PAGES.map(([k, l]) => `<li class="c-${k}"><a id="nav-${k}" href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${k === view ? '<i class="pin"></i>' : ''}${icon(k)}${l}</a></li>`).join('')}</ul>`;
   document.body.dataset.view = view;
   // On Markets, refresh the parts around the chart and leave the chart frame alone.
   const fresh = (loadProblem ? `<p class="alert" role="alert">${esc(loadProblem)}</p>` : '') + VIEWS[view]();
   if (same && $('#chart')) { const t = document.createElement('template'); t.innerHTML = fresh; for (const id of ['mk-top', 'mk-body']) document.getElementById(id).innerHTML = t.content.getElementById(id).innerHTML; }
   else main.innerHTML = fresh;
+  open.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; });
+  if (same && !entering) main.querySelectorAll('.row .check').forEach(x => { if (!known.has(x.id)) x.closest('.row').classList.add('new'); });
   liveFrames();
   document.body.classList.toggle('still', !S.motion);
   main.classList.remove('enter'); // entrance effects play when a page opens, not on every change
-  if (entering) { void main.offsetWidth; main.classList.add('enter'); }
-  glide(before, entering);
+  reveal.disconnect();
+  if (entering) { void main.offsetWidth; main.classList.add('enter'); main.querySelectorAll('section, details').forEach(x => reveal.observe(x)); }
+  glide(before, entering); countUp(texts, entering);
   main.dataset.view = view;
   document.title = (view === 'today' ? '' : PAGES.find(p => p[0] === view)[1] + ' | ') + 'Life OS';
   drafts.forEach(([form, name, value]) => { const el = main.querySelector(`form[data-form="${form}"] [name="${name}"]`); if (el) el.value = value; });
@@ -40,7 +44,11 @@ const commit = (keep = true) => { save(); render(keep); };
 function go() {
   const k = location.hash.slice(1);
   view = Object.hasOwn(VIEWS, k) ? k : 'today'; ui.menu = false; ui.editBook = null;
-  render(false, true); scrollTo(0, 0);
+  const show = () => { render(false, true); scrollTo(0, 0); };
+  // The old page fades out, the new one in, and the menu marker slides across.
+  // Live chart frames can hold this up, so Markets switches at once.
+  if (!$('#main').dataset.view || view === 'markets' || $('#chart') || !motionOn() || !document.startViewTransition) return show();
+  const t = document.startViewTransition(show); [t.ready, t.finished].forEach(p => p.catch(() => {}));
 }
 
 function completeTask(t) {
